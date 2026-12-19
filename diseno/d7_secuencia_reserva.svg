@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14294b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#5b6577" stroke-width="1.5"/></marker>
+  </defs>
+  <style>.p{fill:#14294b}.pt{fill:#fff;font-weight:700;font-size:13px;text-anchor:middle}.v{stroke:#9aa6b8;stroke-dasharray:5 4}.m{stroke:#14294b;stroke-width:1.4;marker-end:url(#f)}.rt{stroke:#5b6577;stroke-width:1.2;stroke-dasharray:5 3;marker-end:url(#r)}.x{fill:#14294b}.y{fill:#5b6577;font-style:italic}.act{fill:#e8edf5;stroke:#14294b}</style>
+  <rect width="1000" height="640" fill="#fff"/>
+  <text x="30" y="36" font-size="22" font-weight="700" fill="#14294b">Diagrama de secuencia — Reservar cita (RF-04)</text>
+
+  <g>
+    <rect class="p" x="40" y="60" width="130" height="36" rx="6"/><text class="pt" x="105" y="83">:Estudiante</text>
+    <rect class="p" x="230" y="60" width="140" height="36" rx="6" fill="#f47b20"/><text class="pt" x="300" y="83">:App (UI)</text>
+    <rect class="p" x="430" y="60" width="150" height="36" rx="6" fill="#0fa89a"/><text class="pt" x="505" y="83">:Servicios</text>
+    <rect class="p" x="640" y="60" width="150" height="36" rx="6"/><text class="pt" x="715" y="83">:Repositorio</text>
+    <rect class="p" x="840" y="60" width="130" height="36" rx="6" fill="#5b6577"/><text class="pt" x="905" y="83">:SQLite</text>
+  </g>
+  <line class="v" x1="105" y1="96" x2="105" y2="620"/><line class="v" x1="300" y1="96" x2="300" y2="620"/>
+  <line class="v" x1="505" y1="96" x2="505" y2="620"/><line class="v" x1="715" y1="96" x2="715" y2="620"/><line class="v" x1="905" y1="96" x2="905" y2="620"/>
+  <rect class="act" x="295" y="120" width="10" height="480"/>
+  <rect class="act" x="500" y="150" width="10" height="420"/>
+  <rect class="act" x="710" y="175" width="10" height="370"/>
+
+  <line class="m" x1="105" y1="125" x2="294" y2="125"/><text class="x" x="115" y="119">1: Confirmar reserva</text>
+  <line class="m" x1="305" y1="155" x2="499" y2="155"/><text class="x" x="312" y="149">2: reservarCita(est, datos, ahora)</text>
+  <text class="y" x="515" y="170">valida rol, motivo, materia</text>
+  <line class="m" x1="510" y1="185" x2="709" y2="185"/><text class="x" x="518" y="198">3: bloquePorId(id)</text>
+  <line class="m" x1="720" y1="200" x2="904" y2="200"/><text class="x" x="728" y="194">SELECT disponibilidad</text>
+  <line class="rt" x1="905" y1="215" x2="721" y2="215"/>
+  <line class="rt" x1="710" y1="228" x2="511" y2="228"/><text class="y" x="640" y="223">bloque</text>
+  <line class="m" x1="510" y1="255" x2="709" y2="255"/><text class="x" x="518" y="249">4: citaConfirmadaDeBloque(id)</text>
+  <line class="m" x1="510" y1="285" x2="709" y2="285"/><text class="x" x="518" y="279">5: citaDeEstudianteEn(…)</text>
+  <line class="rt" x1="710" y1="300" x2="511" y2="300"/><text class="y" x="560" y="313">null (libre, sin choque)</text>
+
+  <rect x="470" y="325" width="470" height="200" rx="4" fill="none" stroke="#f47b20" stroke-width="1.3"/>
+  <rect x="470" y="325" width="120" height="20" fill="#f47b20"/><text x="478" y="339" fill="#fff" font-weight="700" font-size="11.5">transacción</text>
+  <line class="m" x1="510" y1="365" x2="709" y2="365"/><text class="x" x="518" y="359">6: crearCita(c)</text>
+  <line class="m" x1="720" y1="375" x2="904" y2="375"/><text class="x" x="728" y="369">INSERT citas</text>
+  <text class="y" x="728" y="392">índice único valida 1 cita/bloque</text>
+  <line class="m" x1="510" y1="415" x2="709" y2="415"/><text class="x" x="518" y="409">7: notificar ×2 (confirmación)</text>
+  <line class="m" x1="510" y1="445" x2="709" y2="445"/><text class="x" x="518" y="439">8: notificar ×2 (recordatorio)</text>
+  <line class="m" x1="510" y1="475" x2="709" y2="475"/><text class="x" x="518" y="469">9: registrar(bitácora)</text>
+  <line class="m" x1="720" y1="505" x2="904" y2="505"/><text class="x" x="728" y="499">COMMIT + persistir</text>
+  <line class="rt" x1="500" y1="560" x2="306" y2="560"/><text class="y" x="330" y="553">10: citaId</text>
+  <line class="rt" x1="295" y1="595" x2="106" y2="595"/><text class="y" x="115" y="588">11: aviso + «Mis citas»</text>
+  <text class="y" x="30" y="630" font-size="11">Si 4 o 5 encuentran conflicto, Servicios lanza ErrorNegocio (HORARIO_OCUPADO / CITA_SIMULTANEA) y la UI muestra el mensaje sin guardar nada.</text>
+</svg>

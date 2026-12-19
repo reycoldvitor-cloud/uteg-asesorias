@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="720" viewBox="0 0 1000 720" font-family="Segoe UI, Arial, sans-serif" font-size="12.5">
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14294b"/></marker>
+  </defs>
+  <style>.a{fill:#fff;stroke:#14294b;stroke-width:1.4}.d{fill:#fff7d6;stroke:#8a6d00;stroke-width:1.4}.t{fill:#14294b;text-anchor:middle}.l{stroke:#14294b;stroke-width:1.4;fill:none}.g{fill:#5b6577;font-size:11.5px;font-style:italic}.carril{fill:#f8fafc;stroke:#c8d0dc}</style>
+  <rect width="1000" height="720" fill="#fff"/>
+  <text x="30" y="36" font-size="22" font-weight="700" fill="#14294b">Diagrama de actividad — proceso «Reservar cita» (CU-03)</text>
+
+  <!-- carriles -->
+  <rect class="carril" x="30" y="55" width="300" height="650"/><text x="180" y="78" font-weight="700" fill="#14294b" text-anchor="middle">Estudiante</text>
+  <rect class="carril" x="330" y="55" width="420" height="650"/><text x="540" y="78" font-weight="700" fill="#14294b" text-anchor="middle">Sistema (Servicios + SQLite)</text>
+  <rect class="carril" x="750" y="55" width="220" height="650"/><text x="860" y="78" font-weight="700" fill="#14294b" text-anchor="middle">Servicio de correo</text>
+
+  <circle cx="180" cy="105" r="10" fill="#14294b"/>
+  <path class="l" d="M180,115 L180,135" marker-end="url(#f)"/>
+  <rect class="a" x="80" y="137" width="200" height="40" rx="18"/><text class="t" x="180" y="161">Iniciar sesión y filtrar horarios</text>
+  <path class="l" d="M280,157 L388,157" marker-end="url(#f)"/>
+  <rect class="a" x="390" y="137" width="300" height="40" rx="18"/><text class="t" x="540" y="155">Consultar bloques libres y futuros</text><text class="t" x="540" y="170" font-size="11">(RF-03, índice fecha/hora)</text>
+  <path class="l" d="M390,170 C330,200 300,205 280,212" marker-end="url(#f)"/>
+  <rect class="a" x="60" y="195" width="220" height="40" rx="18"/><text class="t" x="170" y="213">Elegir horario, materia</text><text class="t" x="170" y="228">y escribir motivo</text>
+  <path class="l" d="M280,215 C340,225 360,245 470,258" marker-end="url(#f)"/>
+
+  <!-- decisiones -->
+  <polygon class="d" points="540,240 640,270 540,300 440,270"/><text class="t" x="540" y="274" font-size="12">¿Datos válidos?</text>
+  <path class="l" d="M440,270 L282,270" marker-end="url(#f)"/><text class="g" x="350" y="262">no</text>
+  <rect x="80" y="252" width="200" height="40" rx="8" fill="#fdecea" stroke="#c0392b"/><text class="t" x="180" y="270" fill="#c0392b">Ver mensaje claro y</text><text class="t" x="180" y="285" fill="#c0392b">corregir el formulario</text>
+  <path class="l" d="M120,252 L120,237" marker-end="url(#f)"/>
+
+  <path class="l" d="M540,300 L540,330" marker-end="url(#f)"/><text class="g" x="548" y="320">sí</text>
+  <polygon class="d" points="540,332 650,362 540,392 430,362"/><text class="t" x="540" y="366" font-size="12">¿Horario libre?</text>
+  <path class="l" d="M430,362 L282,362" marker-end="url(#f)"/><text class="g" x="350" y="354">no (ocupado)</text>
+  <rect class="a" x="80" y="342" width="200" height="40" rx="18"/><text class="t" x="180" y="360">Unirse a lista de espera</text><text class="t" x="180" y="375" font-size="11">(opcional, RF-09)</text>
+  <path class="l" d="M180,382 L180,668" marker-end="url(#f)"/>
+
+  <path class="l" d="M540,392 L540,422" marker-end="url(#f)"/><text class="g" x="548" y="412">sí</text>
+  <polygon class="d" points="540,424 660,454 540,484 420,454"/><text class="t" x="540" y="451" font-size="12">¿Ya tiene cita</text><text class="t" x="540" y="465" font-size="12">a esa hora?</text>
+  <path class="l" d="M420,454 C380,454 330,454 282,300" marker-end="url(#f)"/><text class="g" x="345" y="480">sí → rechazo</text>
+
+  <path class="l" d="M540,484 L540,512" marker-end="url(#f)"/><text class="g" x="548" y="502">no</text>
+  <rect class="a" x="400" y="514" width="280" height="52" rx="18" stroke="#f47b20" stroke-width="2"/>
+  <text class="t" x="540" y="535">Guardar cita «Confirmada»</text><text class="t" x="540" y="551" font-size="11">en una transacción (BEGIN … COMMIT)</text>
+  <path class="l" d="M540,566 L540,592" marker-end="url(#f)"/>
+  <rect class="a" x="400" y="594" width="280" height="40" rx="18"/><text class="t" x="540" y="612">Programar recordatorio 24 h antes</text><text class="t" x="540" y="627" font-size="11">y registrar en bitácora</text>
+  <path class="l" d="M680,540 L798,540" marker-end="url(#f)"/>
+  <rect class="a" x="800" y="520" width="150" height="40" rx="18"/><text class="t" x="875" y="538">Enviar confirmación</text><text class="t" x="875" y="553" font-size="11">estudiante y asesor</text>
+  <path class="l" d="M680,614 L798,614" marker-end="url(#f)"/>
+  <rect class="a" x="800" y="594" width="150" height="40" rx="18"/><text class="t" x="875" y="612">Enviar recordatorio</text><text class="t" x="875" y="627" font-size="11">(cola, 24 h antes)</text>
+  <path class="l" d="M400,614 L272,614" marker-end="url(#f)"/>
+  <rect class="a" x="200" y="598" width="70" height="32" rx="14"/><text class="t" x="235" y="612" font-size="11">Ver «Mis</text><text class="t" x="235" y="625" font-size="11">citas»</text>
+  <path class="l" d="M235,630 L190,670" marker-end="url(#f)"/>
+
+  <circle cx="180" cy="680" r="11" fill="none" stroke="#14294b" stroke-width="1.6"/><circle cx="180" cy="680" r="6" fill="#14294b"/>
+</svg>

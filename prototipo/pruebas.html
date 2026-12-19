@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pruebas — UTEG Asesorías</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="barra"><div class="marca">UTEG <span>Asesorías</span> · Pruebas automatizadas</div></header>
+  <main>
+    <div class="tarjeta">
+      <h2>Resultados de la ejecución</h2>
+      <p class="sub">Reglas de negocio y su integración con SQLite. Cada caso usa una base nueva en memoria y un reloj fijo (lunes 11 de enero de 2027, 09:00).</p>
+      <div id="resumen" class="mensaje">Ejecutando…</div>
+    </div>
+    <div class="tarjeta"><div class="tabla-env"><table>
+      <thead><tr><th>ID</th><th>Requisito</th><th>Nivel</th><th>Caso de prueba</th><th>Resultado</th><th>ms</th></tr></thead>
+      <tbody id="cuerpo"></tbody>
+    </table></div></div>
+    <pre id="json" class="oculto"></pre>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+  <script src="js/datos.js"></script>
+  <script src="js/servicios.js"></script>
+  <script src="js/pruebas.js"></script>
+</body>
+</html>

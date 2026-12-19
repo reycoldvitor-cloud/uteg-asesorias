@@ -1,0 +1,14 @@
+﻿UI-01 login incorrecto -> Correo o contraseña incorrectos. Le quedan 4 intento(s).
+UI-02 login correcto -> rol ESTUDIANTE, pestaña Buscar asesoría
+UI-03 búsqueda -> Mostrando los primeros 60 horarios disponibles
+UI-04 filtro Programación -> 30 filas, todas con la materia: true
+UI-05 reservar sin motivo -> Describa brevemente el motivo de la asesoría.
+UI-06 reservar -> aviso: "Cita confirmada. Le enviamos la confirmación por correo.", pestaña Mis citas
+UI-07 próximas citas con botón Cancelar: 11
+UI-08 primera notificación -> Cita confirmada
+UI-09 cancelar -> "Cita cancelada y horario liberado."
+UI-10 sin etiquetas script inyectadas: true
+UI-11 coordinación -> Reporte de demanda | métricas: 252 Citas en el periodo / 32 Confirmadas (próximas) / 171 Realizadas / 86% Tasa de asistencia
+UI-12 rango invertido -> La fecha inicial debe ser anterior o igual a la final.
+UI-13 asesor -> Mi disponibilidad, bloques listados: 40
+PRIMER_BLOQUE: lun 21 dic 2026 09:00–09:30 En línea Libre Retirar

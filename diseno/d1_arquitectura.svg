@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14294b"/></marker>
+  </defs>
+  <rect width="1000" height="600" fill="#ffffff"/>
+  <text x="30" y="38" font-size="22" font-weight="700" fill="#14294b">Arquitectura de UTEG Asesorías — tres capas</text>
+  <text x="30" y="62" font-size="13" fill="#5b6577">Prototipo: las tres capas se ejecutan en el navegador; cada capa solo se comunica con la inmediata inferior.</text>
+
+  <!-- Navegador -->
+  <rect x="30" y="80" width="640" height="490" rx="14" fill="#f4f6fa" stroke="#9aa6b8" stroke-dasharray="6 4"/>
+  <text x="48" y="104" font-size="13" font-weight="700" fill="#5b6577">NAVEGADOR DEL USUARIO (Chrome, Edge, Firefox, Safari · escritorio y móvil)</text>
+
+  <!-- Capa presentación -->
+  <rect x="60" y="120" width="580" height="110" rx="10" fill="#ffffff" stroke="#f47b20" stroke-width="2"/>
+  <rect x="60" y="120" width="10" height="110" rx="4" fill="#f47b20"/>
+  <text x="85" y="148" font-size="16" font-weight="700" fill="#14294b">1. Capa de presentación</text>
+  <text x="85" y="170" font-size="13" fill="#14294b">index.html · css/estilos.css · js/app.js</text>
+  <text x="85" y="192" font-size="12.5" fill="#5b6577">Pantallas por rol (estudiante, asesor, coordinación), formularios, filtros,</text>
+  <text x="85" y="210" font-size="12.5" fill="#5b6577">mensajes de error comprensibles y vista responsiva desde 360 px.</text>
+
+  <!-- Capa negocio -->
+  <rect x="60" y="270" width="580" height="120" rx="10" fill="#ffffff" stroke="#0fa89a" stroke-width="2"/>
+  <rect x="60" y="270" width="10" height="120" rx="4" fill="#0fa89a"/>
+  <text x="85" y="298" font-size="16" font-weight="700" fill="#14294b">2. Capa de lógica de negocio</text>
+  <text x="85" y="320" font-size="13" fill="#14294b">js/servicios.js — clase Servicios, ErrorNegocio, REGLAS</text>
+  <text x="85" y="342" font-size="12.5" fill="#5b6577">Acceso por rol y bloqueo · sin traslapes · regla de 24 h · recordatorios ·</text>
+  <text x="85" y="360" font-size="12.5" fill="#5b6577">lista de espera · reportes. Recibe la hora "ahora" como parámetro (reloj fijo en pruebas).</text>
+  <text x="85" y="378" font-size="12.5" fill="#5b6577">No conoce HTML ni SQL.</text>
+
+  <!-- Capa datos -->
+  <rect x="60" y="430" width="580" height="120" rx="10" fill="#ffffff" stroke="#14294b" stroke-width="2"/>
+  <rect x="60" y="430" width="10" height="120" rx="4" fill="#14294b"/>
+  <text x="85" y="458" font-size="16" font-weight="700" fill="#14294b">3. Capa de datos</text>
+  <text x="85" y="480" font-size="13" fill="#14294b">js/datos.js — clase Repositorio (único lugar con SQL)</text>
+  <rect x="85" y="494" width="250" height="42" rx="8" fill="#e3f6f4" stroke="#0fa89a"/>
+  <text x="210" y="513" font-size="13" font-weight="700" fill="#0b6a61" text-anchor="middle">SQLite (sql.js · WebAssembly)</text>
+  <text x="210" y="529" font-size="11.5" fill="#0b6a61" text-anchor="middle">8 tablas, claves foráneas, índice único</text>
+  <rect x="380" y="494" width="230" height="42" rx="8" fill="#eef0f3" stroke="#9aa6b8"/>
+  <text x="495" y="513" font-size="13" font-weight="700" fill="#14294b" text-anchor="middle">localStorage</text>
+  <text x="495" y="529" font-size="11.5" fill="#5b6577" text-anchor="middle">archivo .sqlite persistido tras cada COMMIT</text>
+  <line x1="335" y1="515" x2="378" y2="515" stroke="#14294b" stroke-width="1.5" marker-end="url(#f)"/>
+
+  <!-- flechas entre capas -->
+  <line x1="350" y1="230" x2="350" y2="268" stroke="#14294b" stroke-width="2" marker-end="url(#f)"/>
+  <text x="360" y="254" font-size="12" fill="#14294b">llamadas a servicios (reservarCita, cancelarCita…)</text>
+  <line x1="350" y1="390" x2="350" y2="428" stroke="#14294b" stroke-width="2" marker-end="url(#f)"/>
+  <text x="360" y="414" font-size="12" fill="#14294b">consultas con nombre (bloquesLibres, crearCita…)</text>
+
+  <!-- Externos -->
+  <rect x="710" y="120" width="260" height="110" rx="10" fill="#ffffff" stroke="#9aa6b8" stroke-dasharray="5 4"/>
+  <text x="725" y="146" font-size="15" font-weight="700" fill="#14294b">Servicio de correo (SMTP)</text>
+  <text x="725" y="168" font-size="12.5" fill="#5b6577">Prototipo: simulado con la tabla</text>
+  <text x="725" y="186" font-size="12.5" fill="#5b6577">notificaciones y la «Bandeja de</text>
+  <text x="725" y="204" font-size="12.5" fill="#5b6577">correos» (RF-06, RI-01).</text>
+  <line x1="640" y1="320" x2="708" y2="190" stroke="#14294b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#f)"/>
+
+  <rect x="710" y="270" width="260" height="120" rx="10" fill="#ffffff" stroke="#9aa6b8" stroke-dasharray="5 4"/>
+  <text x="725" y="296" font-size="15" font-weight="700" fill="#14294b">Programador de tareas</text>
+  <text x="725" y="318" font-size="12.5" fill="#5b6577">procesarPendientes() cada 60 s:</text>
+  <text x="725" y="336" font-size="12.5" fill="#5b6577">envía recordatorios 24 h antes y</text>
+  <text x="725" y="354" font-size="12.5" fill="#5b6577">vence avisos de lista de espera</text>
+  <text x="725" y="372" font-size="12.5" fill="#5b6577">(2 h) — RF-06, RF-09.</text>
+  <line x1="708" y1="330" x2="642" y2="330" stroke="#14294b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#f)"/>
+
+  <rect x="710" y="430" width="260" height="140" rx="10" fill="#fff7ef" stroke="#f47b20"/>
+  <text x="725" y="456" font-size="15" font-weight="700" fill="#b85a12">Evolución a producción</text>
+  <text x="725" y="478" font-size="12.5" fill="#5b6577">La capa de datos se sustituye por</text>
+  <text x="725" y="496" font-size="12.5" fill="#5b6577">una API REST (Node.js) con</text>
+  <text x="725" y="514" font-size="12.5" fill="#5b6577">PostgreSQL y HTTPS; presentación</text>
+  <text x="725" y="532" font-size="12.5" fill="#5b6577">y reglas de negocio se conservan</text>
+  <text x="725" y="550" font-size="12.5" fill="#5b6577">(pila definida en la Entrega Parcial).</text>
+</svg>

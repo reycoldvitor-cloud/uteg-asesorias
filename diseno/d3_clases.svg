@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+  <style>
+    .box { fill: #fff; stroke: #14294b; stroke-width: 1.3; } .h { fill: #e8edf5; stroke: #14294b; stroke-width: 1.3; }
+    .n { fill: #14294b; font-weight: 700; font-size: 13.5px; } .a { fill: #14294b; } .m { fill: #0b6a61; } .s { fill: #5b6577; font-size: 10.5px; font-style: italic; }
+    .rel { stroke: #14294b; stroke-width: 1.3; fill: none; } .card { fill: #14294b; font-size: 11.5px; font-weight: 700; } .lbl { fill: #5b6577; font-size: 11px; font-style: italic; }
+  </style>
+  <defs>
+    <marker id="dep" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#14294b" stroke-width="1.4"/></marker>
+    <marker id="comp" viewBox="0 0 12 8" refX="0" refY="4" markerWidth="14" markerHeight="10" orient="auto"><path d="M0,4 L6,0 L12,4 L6,8 z" fill="#14294b"/></marker>
+  </defs>
+  <rect width="1000" height="640" fill="#fff"/>
+  <text x="30" y="36" font-size="22" font-weight="700" fill="#14294b">Diagrama de clases</text>
+  <text x="30" y="56" font-size="12" fill="#5b6577">Izquierda: clases de dominio (entidades persistidas). Derecha: clases de diseño que implementan las capas.</text>
+
+  <!-- Dominio -->
+  <g transform="translate(30,80)">
+    <rect class="h" width="200" height="26"/><text class="n" x="100" y="18" text-anchor="middle">Usuario</text>
+    <rect class="box" y="26" width="200" height="100"/>
+    <text class="a" x="8" y="44">- id: entero</text><text class="a" x="8" y="60">- nombre, correo: texto</text>
+    <text class="a" x="8" y="76">- rol: Rol</text><text class="a" x="8" y="92">- hash, sal: texto</text>
+    <text class="a" x="8" y="108">- intentosFallidos: entero</text><text class="a" x="8" y="122">- bloqueadoHasta: fecha</text>
+  </g>
+  <g transform="translate(30,250)">
+    <rect class="h" width="200" height="26"/><text class="n" x="100" y="18" text-anchor="middle">Materia</text>
+    <rect class="box" y="26" width="200" height="40"/>
+    <text class="a" x="8" y="44">- id: entero</text><text class="a" x="8" y="60">- nombre: texto</text>
+  </g>
+  <g transform="translate(290,80)">
+    <rect class="h" width="210" height="26"/><text class="n" x="105" y="18" text-anchor="middle">Disponibilidad</text>
+    <rect class="box" y="26" width="210" height="84"/>
+    <text class="a" x="8" y="44">- fecha: fecha</text><text class="a" x="8" y="60">- horaInicio, horaFin: hora</text>
+    <text class="a" x="8" y="76">- modalidad: Modalidad</text><text class="a" x="8" y="92">- activo: booleano</text>
+    <text class="s" x="8" y="106">duración fija: 30 min</text>
+  </g>
+  <g transform="translate(290,250)">
+    <rect class="h" width="210" height="26" fill="#fff1e6"/><text class="n" x="105" y="18" text-anchor="middle">Cita</text>
+    <rect class="box" y="26" width="210" height="100"/>
+    <text class="a" x="8" y="44">- motivo: texto</text><text class="a" x="8" y="60">- estado: EstadoCita</text>
+    <text class="a" x="8" y="76">- nota: texto</text><text class="a" x="8" y="92">- creadaEn, actualizadaEn: fecha</text>
+    <text class="a" x="8" y="108">- actualizadaPor: Usuario</text>
+  </g>
+  <g transform="translate(30,400)">
+    <rect class="h" width="200" height="26"/><text class="n" x="100" y="18" text-anchor="middle">Notificacion</text>
+    <rect class="box" y="26" width="200" height="70"/>
+    <text class="a" x="8" y="44">- tipo, asunto, cuerpo: texto</text><text class="a" x="8" y="60">- programadaPara: fecha</text>
+    <text class="a" x="8" y="76">- enviadaEn: fecha | nulo</text>
+  </g>
+  <g transform="translate(290,420)">
+    <rect class="h" width="210" height="26"/><text class="n" x="105" y="18" text-anchor="middle">ListaEspera</text>
+    <rect class="box" y="26" width="210" height="56"/>
+    <text class="a" x="8" y="44">- creadaEn, notificadoEn: fecha</text><text class="a" x="8" y="60">- estado: EstadoEspera</text>
+  </g>
+  <g transform="translate(30,540)">
+    <rect class="h" width="470" height="24" fill="#f4f6fa"/><text class="n" x="10" y="17" font-size="12">«enumeraciones»</text>
+    <rect class="box" y="24" width="470" height="48"/>
+    <text class="a" x="8" y="42">Rol: estudiante | asesor | coordinacion     Modalidad: Presencial | En línea</text>
+    <text class="a" x="8" y="60">EstadoCita: Confirmada | Cancelada | Realizada | No asistió</text>
+  </g>
+
+  <!-- relaciones de dominio -->
+  <path class="rel" d="M230,150 L290,150"/><text class="card" x="234" y="144">1</text><text class="card" x="276" y="144">*</text><text class="lbl" x="238" y="166">publica</text>
+  <path class="rel" d="M395,190 L395,250"/><text class="card" x="401" y="205">1</text><text class="card" x="401" y="246">0..*</text>
+  <path class="rel" d="M200,206 C250,240 250,300 290,300"/><text class="card" x="206" y="224">1</text><text class="card" x="278" y="294">*</text><text class="lbl" x="178" y="242">reserva</text>
+  <path class="rel" d="M230,300 L290,330"/><text class="card" x="234" y="296">1</text><text class="card" x="276" y="324">*</text>
+  <path class="rel" d="M130,206 L130,250"/><text class="card" x="136" y="222">*</text><text class="card" x="136" y="246">*</text><text class="lbl" x="140" y="234">imparte</text>
+  <path class="rel" d="M290,360 C250,360 250,430 230,440"/><text class="card" x="276" y="354">1</text><text class="card" x="236" y="434">*</text><text class="lbl" x="196" y="378">genera</text>
+  <path class="rel" d="M395,376 L395,420"/><text class="card" x="401" y="392">1</text><text class="card" x="401" y="416">*</text><text class="lbl" x="406" y="404">espera de bloque</text>
+
+  <!-- Diseño -->
+  <g transform="translate(570,80)">
+    <rect class="h" width="400" height="26" fill="#fff4ea"/><text class="n" x="200" y="18" text-anchor="middle">«presentación» App (app.js)</text>
+    <rect class="box" y="26" width="400" height="44"/>
+    <text class="m" x="8" y="44">+ ir(vista) · vBuscar() · modalReservar(bloque) · vMisCitas()</text>
+    <text class="m" x="8" y="60">+ vDisponibilidad() · vAgenda() · vReporte() · intentar(fn)</text>
+  </g>
+  <g transform="translate(570,190)">
+    <rect class="h" width="400" height="26" fill="#e3f6f4"/><text class="n" x="200" y="18" text-anchor="middle">«negocio» Servicios (servicios.js)</text>
+    <rect class="box" y="26" width="400" height="150"/>
+    <text class="a" x="8" y="44">- repo: Repositorio</text>
+    <text class="m" x="8" y="62">+ iniciarSesion(correo, contraseña, ahora): Sesion</text>
+    <text class="m" x="8" y="78">+ registrarDisponibilidad(asesor, datos, ahora): id</text>
+    <text class="m" x="8" y="94">+ consultarDisponibilidad(filtros, ahora): Bloque[]</text>
+    <text class="m" x="8" y="110">+ reservarCita(estudiante, datos, ahora): id</text>
+    <text class="m" x="8" y="126">+ cancelarCita(u, id, ahora) · reprogramarCita(u, id, bloque, ahora)</text>
+    <text class="m" x="8" y="142">+ registrarAsistencia(asesor, id, estado, nota, ahora)</text>
+    <text class="m" x="8" y="158">+ unirseListaEspera(...) · procesarPendientes(ahora)</text>
+    <text class="m" x="8" y="174">+ historial(u) · reporteDemanda(u, desde, hasta)</text>
+  </g>
+  <g transform="translate(570,400)">
+    <rect class="h" width="400" height="26"/><text class="n" x="200" y="18" text-anchor="middle">«datos» Repositorio (datos.js)</text>
+    <rect class="box" y="26" width="400" height="76"/>
+    <text class="a" x="8" y="44">- db: Database (SQLite)   - persistir: función</text>
+    <text class="m" x="8" y="62">+ transaccion(fn) · todos(sql) · uno(sql) · ejecutar(sql)</text>
+    <text class="m" x="8" y="78">+ bloquesLibres(f) · crearCita(c) · citaDetalle(id)</text>
+    <text class="m" x="8" y="94">+ demandaPor(campo, desde, hasta) · registrar(…) …</text>
+  </g>
+  <g transform="translate(570,540)">
+    <rect class="h" width="190" height="26"/><text class="n" x="95" y="18" text-anchor="middle">ErrorNegocio</text>
+    <rect class="box" y="26" width="190" height="44"/>
+    <text class="a" x="8" y="44">+ codigo: texto</text><text class="a" x="8" y="60">+ mensaje: texto</text>
+  </g>
+  <g transform="translate(780,540)">
+    <rect class="h" width="190" height="26"/><text class="n" x="95" y="18" text-anchor="middle">REGLAS</text>
+    <rect class="box" y="26" width="190" height="44"/>
+    <text class="a" x="8" y="44" font-size="11">INTENTOS 5 · BLOQUEO 15 min</text><text class="a" x="8" y="60" font-size="11">CAMBIO 24 h · BLOQUE 30 min</text>
+  </g>
+  <line class="rel" x1="770" y1="150" x2="770" y2="188" marker-end="url(#dep)"/><text class="lbl" x="778" y="174">usa</text>
+  <line class="rel" x1="770" y1="366" x2="770" y2="398" marker-end="url(#dep)"/><text class="lbl" x="778" y="386">usa (inyectado)</text>
+  <path class="rel" d="M570,300 L550,300 L550,575 L568,575" stroke-dasharray="5 4" marker-end="url(#dep)"/><text class="lbl" x="518" y="560">lanza</text>
+  <path class="rel" d="M970,300 L988,300 L988,575 L972,575" stroke-dasharray="5 4" marker-end="url(#dep)"/><text class="lbl" x="948" y="292">lee</text>
+  <line class="rel" x1="568" y1="440" x2="502" y2="330" stroke-dasharray="5 4" marker-end="url(#dep)"/><text class="lbl" x="508" y="392">persiste</text>
+</svg>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>UTEG Asesorías — Informe final</title>
+<style>
+  body { font-family: Calibri, "Segoe UI", Arial, sans-serif; font-size: 11pt; color: #1b2a41; line-height: 1.3; }
+  h1 { font-family: Calibri, Arial, sans-serif; font-size: 17pt; color: #14294b; margin: 14pt 0 5pt; page-break-after: avoid; }
+  h2 { font-family: Calibri, Arial, sans-serif; font-size: 13pt; color: #0b7a70; margin: 11pt 0 3pt; page-break-after: avoid; }
+  h3 { font-family: Calibri, Arial, sans-serif; font-size: 11.5pt; color: #14294b; margin: 8pt 0 2pt; page-break-after: avoid; }
+  p { margin: 0 0 5pt; text-align: justify; }
+  li { margin-bottom: 1pt; }
+  table.t { border-collapse: collapse; width: 100%; margin: 3pt 0 7pt; font-size: 9.5pt; }
+  table.t th { background: #14294b; color: #ffffff; text-align: left; padding: 3pt 5pt; border: 1px solid #14294b; }
+  table.t td { padding: 2pt 5pt; border: 1px solid #c8d0dc; vertical-align: top; }
+  table.t tr.alt td { background: #f2f5f9; }
+  .ok { color: #0b7a70; font-weight: bold; }
+  .par { color: #b85a12; font-weight: bold; }
+  .fig { text-align: center; margin: 5pt 0 1pt; }
+  .pie { text-align: center; font-size: 9pt; color: #5b6577; font-style: italic; margin: 0 0 8pt; }
+  .nota { background: #e3f6f4; border-left: 4px solid #0fa89a; padding: 4pt 8pt; margin: 5pt 0 7pt; font-size: 10pt; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; color: #0b5a52; }
+  .salto { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<!-- ======================= PORTADA ======================= -->
+<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">
+<tr><td style="background:#14294b; padding:28pt 26pt 30pt 26pt;">
+  <p style="color:#ffffff; font-size:11pt; font-weight:bold; margin:0;">CENTRO UNIVERSITARIO UTEG</p>
+  <p style="color:#c9d3e6; font-size:10pt; margin:0 0 30pt; text-align:left;">Licenciatura · Ingeniería de Software</p>
+  <p style="color:#ffffff; font-size:30pt; font-weight:bold; margin:0;">UTEG Asesorías</p>
+  <p style="color:#ffffff; font-size:13pt; margin:4pt 0 0; text-align:left;">Sistema de control de asesorías y citas académicas<br>para estudiantes de Centro Universitario UTEG</p>
+</td></tr>
+<tr><td style="background:#0fa89a; height:6pt; font-size:2pt;">&nbsp;</td></tr>
+</table>
+<p style="font-size:17pt; font-weight:bold; color:#14294b; margin:22pt 0 2pt; text-align:left;">Desarrollo de un Proyecto de Software Fase por Fase</p>
+<p style="font-size:11.5pt; color:#5b6577; margin:0 0 26pt; text-align:left;">Informe final: diseño, desarrollo, pruebas y calidad del prototipo funcional</p>
+<table width="100%" cellpadding="6" style="border-collapse:collapse; font-size:11pt;">
+  <tr><td width="30%" style="border-bottom:1px solid #c8d0dc; color:#0b7a70; font-weight:bold;">ESTUDIANTE</td><td style="border-bottom:1px solid #c8d0dc;">Victor Omar Reyes de la Rosa</td></tr>
+  <tr><td style="border-bottom:1px solid #c8d0dc; color:#0b7a70; font-weight:bold;">MATRÍCULA</td><td style="border-bottom:1px solid #c8d0dc;">U99408128</td></tr>
+  <tr><td style="border-bottom:1px solid #c8d0dc; color:#0b7a70; font-weight:bold;">ASIGNATURA</td><td style="border-bottom:1px solid #c8d0dc;">Ingeniería de Software (INGE-00031-1251)</td></tr>
+  <tr><td style="border-bottom:1px solid #c8d0dc; color:#0b7a70; font-weight:bold;">PROFESOR</td><td style="border-bottom:1px solid #c8d0dc;">Julio César Cosgalla Escalante</td></tr>
+  <tr><td style="border-bottom:1px solid #c8d0dc; color:#0b7a70; font-weight:bold;">ACTIVIDAD</td><td style="border-bottom:1px solid #c8d0dc;">Producto transversal · Entrega Final</td></tr>
+  <tr><td style="border-bottom:1px solid #c8d0dc; color:#0b7a70; font-weight:bold;">FECHA</td><td style="border-bottom:1px solid #c8d0dc;">19 de diciembre de 2026</td></tr>
+</table>
+
+<p class="salto" style="font-family:Calibri,Arial,sans-serif;font-size:17pt;font-weight:bold;color:#14294b;margin:14pt 0 6pt;text-align:left;">Índice</p>
+<p>[[INDICE]]</p>
+
+<!-- ======================= 1 INTRODUCCIÓN ======================= -->
+<h1 class="salto">1. Introducción</h1>
+<p>En la Entrega Parcial se analizó la necesidad de que los estudiantes de Centro Universitario UTEG reserven, cancelen y reprogramen asesorías académicas sin acudir a coordinación. De ese análisis salió un catálogo de 10 requisitos funcionales (RF-01 a RF-10), 6 no funcionales (RNF-01 a RNF-06), un requisito de interfaz y dos restricciones, cada uno con criterio de aceptación y prioridad MoSCoW. Los requisitos más importantes son: acceso por rol con correo institucional, publicación de horarios en bloques de 30 minutos sin traslapes, reserva sin citas duplicadas, cancelación solo con 24 horas de anticipación, recordatorios por correo, lista de espera y reporte de demanda para coordinación.</p>
+<p>Este informe documenta la segunda mitad del ciclo de vida: cómo esos requisitos se convirtieron en un <b>diseño</b>, en un <b>prototipo funcional</b> construido con un lenguaje de programación y un gestor de base de datos, en una batería de <b>pruebas</b> ejecutadas con resultados medibles y en una <b>evaluación de calidad</b> contra estándares y métricas. Se mantuvo la metodología híbrida de la Entrega Parcial: Scrum para organizar cuatro iteraciones cortas (datos, reglas de negocio, interfaz y cierre), cada una con un incremento demostrable, y Kanban para visualizar el flujo de tareas.</p>
+<p><b>Objetivo del proyecto:</b> construir y validar un prototipo que cumpla los requisitos Must al 100 %, con cero citas duplicadas (OE-1), y medir su calidad con indicadores objetivos. <b>Alcance:</b> el prototipo implementa los 10 requisitos funcionales; lo que depende de un servidor en producción (HTTPS, envío real de correo, prueba con usuarios reales, carga concurrente) se declara como pendiente para el piloto.</p>
+
+<!-- ======================= 2 DESARROLLO ======================= -->
+<h1>2. Desarrollo</h1>
+
+<h2>2.1 Diseño de software</h2>
+<h3>Diseño arquitectónico</h3>
+<p>Se eligió una <b>arquitectura en tres capas</b>: presentación (pantallas por rol), lógica de negocio (clase <code>Servicios</code>, donde viven todas las reglas) y datos (clase <code>Repositorio</code>, único lugar con SQL). Cada capa solo se comunica con la inmediata inferior. Así, las reglas pueden probarse sin interfaz y cambiar de gestor de base de datos solo afecta a la capa de datos (mantenibilidad, RNF-05). Otras decisiones: la hora actual se pasa como parámetro para probar las reglas de 24 h con un reloj fijo; los rechazos usan errores tipificados con un mensaje claro para el usuario (RI-01); y la regla «sin citas duplicadas» se protege dos veces, en el código y con un índice único en la base de datos.</p>
+<p class="fig"><img src="img/d1_arquitectura.png" width="500" height="300"></p>
+<p class="pie">Figura 1. Arquitectura en tres capas del prototipo y su evolución prevista a producción.</p>
+
+<h3>Diseño de procesos</h3>
+<p>El comportamiento se modeló con cuatro vistas UML: un <b>diagrama de casos de uso</b> con 10 casos (CU-00 Iniciar sesión a CU-09 Enviar notificación); un <b>diagrama de actividad</b> del proceso «Reservar cita» con sus decisiones (¿datos válidos?, ¿horario libre?, ¿ya tiene cita a esa hora?); un <b>diagrama de secuencia</b> que muestra la reserva dentro de una transacción entre las tres capas; y un <b>diagrama de estados</b> de la cita (Solicitada → Confirmada → Realizada, No asistió o Cancelada). Este último aclaró dos decisiones: «Solicitada» es transitorio y no se guarda si la validación falla, y reprogramar no es un estado nuevo, sino cancelar la cita original y crear otra en una sola operación.</p>
+<p class="fig"><img src="img/d2_casos_uso.png" width="440" height="264"></p>
+<p class="pie">Figura 2. Diagrama de casos de uso del sistema.</p>
+
+<h3>Diseño de la base de datos</h3>
+<p>El modelo lógico se normalizó a <b>tercera forma normal</b> y tiene ocho tablas: <code>usuarios</code>, <code>materias</code>, <code>asesor_materia</code> (relación muchos a muchos), <code>disponibilidad</code>, <code>citas</code>, <code>lista_espera</code>, <code>notificaciones</code> y <code>bitacora</code>. La integridad se asegura con claves foráneas, restricciones <code>CHECK</code> para los estados y un <b>índice único parcial</b> sobre las citas confirmadas de cada bloque, que hace imposible duplicar una cita aunque el código fallara. Las contraseñas se guardan con SHA-256 y sal aleatoria, y toda escritura se ejecuta en una transacción con <code>ROLLBACK</code> ante error.</p>
+<p class="fig"><img src="img/d4_modelo_datos.png" width="520" height="354"></p>
+<p class="pie">Figura 3. Modelo entidad-relación implementado en SQLite.</p>
+
+<h3>Diseño de la interfaz de usuario</h3>
+<p>La interfaz se diseñó para RNF-04 (reservar en menos de 3 minutos sin capacitación) y RNF-06 (funcionar desde 360 px de ancho), aplicando las heurísticas de Nielsen y criterios de WCAG 2.1. Cada rol ve solo sus pestañas. Solo se ofrecen horarios libres y futuros, lo que previene errores. Cada rechazo explica qué pasó y qué hacer. Reservar requiere tres acciones: filtrar (opcional), pulsar «Reservar» y confirmar con el motivo. En pantallas menores de 720 px, cada fila de tabla se muestra como tarjeta.</p>
+<p class="fig"><img src="img/03_reservar.png" width="470" height="279"></p>
+<p class="pie">Figura 4. Pantalla de reserva del prototipo: el estudiante elige materia y escribe el motivo (RF-04).</p>
+
+<h2>2.2 Desarrollo de software</h2>
+<table class="t">
+<tr><th width="22%">Elemento</th><th width="38%">Elección</th><th>Justificación</th></tr>
+<tr><td>Lenguaje</td><td>JavaScript (ES2020), HTML5 y CSS3, sin frameworks</td><td>Es el lenguaje de la pila objetivo (React y Node.js), así que las reglas se reutilizan en producción. Además, corre en cualquier navegador sin instalar nada (RNF-06) y es gratuito (RR-02).</td></tr>
+<tr class="alt"><td>Gestor de base de datos</td><td>SQLite 3 en el navegador mediante sql.js (WebAssembly)</td><td>Es relacional y ofrece SQL estándar, transacciones ACID, claves foráneas e índices únicos parciales sin requerir servidor. El esquema es portable a PostgreSQL, el gestor previsto para el piloto.</td></tr>
+<tr><td>Herramientas</td><td>VS Code, Microsoft Edge (DevTools) y UML en SVG</td><td>Las previstas en la Entrega Parcial; Edge se usó para depurar y para medir cobertura y rendimiento.</td></tr>
+</table>
+<p>La construcción siguió las cuatro iteraciones: primero el esquema y el repositorio de datos (325 líneas), luego la clase <code>Servicios</code> con 16 operaciones públicas y 27 códigos de error (306 líneas), después la interfaz por rol (465 líneas) y, al final, la integración. Se agregaron datos ficticios de demostración: 7 usuarios, 5 materias y unas 400 citas. Se implementaron los <b>10 requisitos funcionales</b>, incluida la lista de espera (RF-09, prioridad <i>Could</i>). El envío de correo (RF-06) se simula con una cola en la tabla <code>notificaciones</code> y una «Bandeja de correos» visible para coordinación. Este es el fragmento que aplica la regla de 24 h:</p>
+<p style="font-family:Consolas,monospace;font-size:9pt;background:#f2f5f9;padding:4pt 6pt;text-align:left;">if (horasEntre(ahora, inicioCita) &lt; REGLAS.HORAS_ANTICIPACION_CAMBIO) {<br>&nbsp;&nbsp;this._alertarCoordinacion(…);<br>&nbsp;&nbsp;falla('FUERA_DE_PLAZO', 'Solo puede cancelar con al menos 24 h…');<br>}</p>
+
+<h2>2.3 Pruebas de software</h2>
+<p>Se siguió el proceso de ISO/IEC/IEEE 29119: planear, diseñar, ejecutar, registrar e informar. El criterio de salida fue: 100 % de casos aprobados, ningún defecto grave abierto, cobertura de la capa de negocio ≥ 70 % y tiempo de consulta p95 &lt; 2 s. Los casos se diseñaron con particiones de equivalencia, <b>valores límite</b> (cancelar a 23 h 59 min frente a 24 h 00 min, quinto intento fallido), pruebas basadas en el diagrama de estados y pruebas negativas de seguridad (un rol intenta usar funciones de otro).</p>
+<table class="t">
+<tr><th width="22%">Nivel</th><th>Qué se probó</th><th width="18%">Casos</th></tr>
+<tr><td>Unitarias</td><td>Cada regla aislada: bloqueo de cuenta, validación de bloques, límite de 24 h.</td><td>8</td></tr>
+<tr class="alt"><td>Integración</td><td>Servicios y SQLite juntos: transacciones, índice único, cola de correos, reporte frente al conteo directo.</td><td>16</td></tr>
+<tr><td>Sistema (carga)</td><td>200 consultas con 3,605 bloques y 1,200 citas (RNF-01).</td><td>1</td></tr>
+<tr class="alt"><td>Interfaz (humo)</td><td>Recorrido automatizado de la interfaz real: acceso, filtro, reserva, cancelación y reporte.</td><td>13 puntos</td></tr>
+</table>
+<table class="t">
+<tr><th width="14%">Ejecución</th><th width="18%">Aprobados</th><th>Observaciones</th></tr>
+<tr><td>Corrida 1</td><td>23 de 25 (92 %)</td><td>Detectó DEF-01 (fecha imposible «2027-13-40» aceptada) y DEF-02 (datos de carga repetidos).</td></tr>
+<tr class="alt"><td>Corrida 2</td><td>25 de 25 (100 %)</td><td>Después de corregir ambos defectos; 896 ms.</td></tr>
+<tr><td>Corrida final</td><td>25 de 25 (100 %)</td><td>Regresión después de los ajustes de interfaz; 839 ms. Consulta p95 de 1.2 ms.</td></tr>
+</table>
+<p>En total se registraron <b>5 defectos</b>, cada uno con causa raíz, corrección y prueba que lo cubre. Además de los dos anteriores, se registraron un texto engañoso en la búsqueda (DEF-03), tablas que no cabían en móvil (DEF-04) y un error en los datos de demostración que impedía arrancar la aplicación (DEF-05). El último solo lo detectó la prueba de humo de la interfaz: la batería unitaria seguía aprobando. Por eso ambas baterías se ejecutan después de cada cambio.</p>
+
+<h2>2.4 Calidad de software</h2>
+<p>La calidad se evaluó con el modelo de producto de <b>ISO/IEC 25010</b>. También se aplicaron ISO/IEC/IEEE 29148 (requisitos), IEEE 1016 (diseño), ISO/IEC/IEEE 29119 (pruebas), IEEE 730 (aseguramiento de calidad), UML 2.5.1, OWASP Top 10 y WCAG 2.1. Las metas vienen de los requisitos de la Entrega Parcial.</p>
+<table class="t">
+<tr><th width="20%">Característica</th><th>Métrica</th><th width="14%">Meta</th><th width="22%">Medido</th><th width="12%">Resultado</th></tr>
+<tr><td>Adecuación funcional</td><td>Requisitos implementados; casos aprobados</td><td>100 %</td><td>10/10 RF; 25/25 casos</td><td class="ok">Cumple</td></tr>
+<tr class="alt"><td>Eficiencia</td><td>Percentil 95 de la consulta de disponibilidad</td><td>&lt; 2 s</td><td>1.2 ms</td><td class="ok">Cumple</td></tr>
+<tr><td>Fiabilidad</td><td>Citas duplicadas, incluso con INSERT forzado</td><td>0</td><td>0</td><td class="ok">Cumple</td></tr>
+<tr class="alt"><td>Seguridad</td><td>Accesos cruzados entre roles; contraseñas en texto plano</td><td>0</td><td>0 de 4; 0</td><td class="ok">Cumple</td></tr>
+<tr><td>Mantenibilidad</td><td>Cobertura de líneas de la capa de negocio</td><td>≥ 70 %</td><td>95.0 %</td><td class="ok">Cumple</td></tr>
+<tr class="alt"><td>Usabilidad</td><td>Usuario nuevo reserva en &lt; 3 min</td><td>≥ 80 %</td><td>No medido</td><td class="par">Piloto</td></tr>
+<tr><td>Portabilidad</td><td>Navegadores vigentes, desde 360 px</td><td>RNF-06</td><td>Edge y móvil a 375 px</td><td class="par">Parcial</td></tr>
+</table>
+<p><b>Aseguramiento de la calidad.</b> La calidad se incorporó en cada fase. En requisitos, cada uno tiene criterio de aceptación y al menos un caso de prueba. En diseño se revisó la coherencia con una matriz de trazabilidad, y así se detectaron cuatro casos de uso que estaban implícitos. En implementación se usó una lista de verificación: SQL solo en la capa de datos, salidas escapadas contra XSS y reglas centralizadas. En pruebas hubo baterías automatizadas, regresión y registro de defectos.</p>
+<p><b>Análisis.</b> La calidad alcanzada se explica por cuatro mecanismos: requisitos medibles que se convirtieron directamente en casos de valor límite; un diseño que facilita la prueba (95 % de cobertura en menos de un segundo); defensa en profundidad (interfaz, negocio y base de datos); y retroalimentación rápida, que encontró los 5 defectos antes de la entrega. Las brechas forman el plan del piloto: prueba de usabilidad con 5 estudiantes y 2 asesores, pruebas en Chrome, Firefox y Safari, migración a una API con Node.js, PostgreSQL y HTTPS, y prueba de carga con 300 usuarios concurrentes.</p>
+
+<!-- ======================= 3 CONCLUSIONES ======================= -->
+<h1>3. Conclusiones</h1>
+<p>El proyecto completó el ciclo de vida previsto: una necesidad expresada en lenguaje natural se convirtió en un prototipo funcional, probado y evaluado. Los diez requisitos funcionales se implementaron sobre una arquitectura en tres capas con SQLite. La batería de 25 casos automatizados aprobó el 100 %, con 95 % de cobertura en la capa de negocio y tiempos de respuesta muy inferiores a la meta. Las metas de calidad pudieron comprobarse con números porque se escribieron de forma medible desde la primera entrega.</p>
+<p>Los principales aprendizajes son cuatro. Separar las reglas de negocio hace al sistema fácil de probar y de mantener. Las restricciones de la base de datos son una segunda defensa barata frente a errores de programación. Las pruebas de valores límite encuentran defectos que las pruebas «felices» no ven. Y la regresión debe incluir la interfaz real, no solo las reglas. Un prototipo no puede afirmar la usabilidad con usuarios reales ni el comportamiento bajo carga concurrente; esos puntos quedan declarados como pendientes y forman el plan de calidad del piloto.</p>
+<div class="nota">La documentación técnica completa (todos los diagramas UML, especificación de casos de uso, diccionario de datos, los 25 casos de prueba, el registro de defectos y la matriz de trazabilidad) y el código fuente del prototipo se encuentran en el repositorio del proyecto.</div>
+
+<!-- ======================= 4 REFERENCIAS ======================= -->
+<h1>4. Referencias</h1>
+<p style="margin-left:18pt;text-indent:-18pt;text-align:left;">IEEE. (2009). <i>IEEE Std 1016-2009: Software design descriptions</i>. IEEE.</p>
+<p style="margin-left:18pt;text-indent:-18pt;text-align:left;">IEEE. (2014). <i>IEEE Std 730-2014: Software quality assurance processes</i>. IEEE.</p>
+<p style="margin-left:18pt;text-indent:-18pt;text-align:left;">ISO/IEC. (2011). <i>ISO/IEC 25010:2011 Systems and software quality models</i>. ISO.</p>
+<p style="margin-left:18pt;text-indent:-18pt;text-align:left;">ISO/IEC/IEEE. (2022). <i>ISO/IEC/IEEE 29119-1:2022 Software testing — General concepts</i>. ISO.</p>
+<p style="margin-left:18pt;text-indent:-18pt;text-align:left;">Nielsen, J. (1994). <i>10 usability heuristics for user interface design</i>. Nielsen Norman Group. https://www.nngroup.com/articles/ten-usability-heuristics/</p>
+<p style="margin-left:18pt;text-indent:-18pt;text-align:left;">Object Management Group. (2017). <i>Unified Modeling Language (UML), version 2.5.1</i>. https://www.omg.org/spec/UML/2.5.1</p>
+<p style="margin-left:18pt;text-indent:-18pt;text-align:left;">OWASP Foundation. (2021). <i>OWASP Top 10: 2021</i>. https://owasp.org/Top10/</p>
+<p style="margin-left:18pt;text-indent:-18pt;text-align:left;">Pressman, R. S. (2010). <i>Ingeniería del software: Un enfoque práctico</i> (7.ª ed.). McGraw-Hill.</p>
+<p style="margin-left:18pt;text-indent:-18pt;text-align:left;">Sommerville, I. (2011). <i>Ingeniería de software</i> (9.ª ed.). Pearson Educación.</p>
+<p style="margin-left:18pt;text-indent:-18pt;text-align:left;">SQLite Consortium. (s. f.). <i>SQLite documentation</i>. https://www.sqlite.org/docs.html</p>
+
+</body>
+</html>

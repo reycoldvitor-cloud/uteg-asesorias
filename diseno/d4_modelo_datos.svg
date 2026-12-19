@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" font-family="Segoe UI, Arial, sans-serif" font-size="12.5">
+  <style>
+    .h { fill: #14294b; } .ht { fill: #fff; font-weight: 700; font-size: 13.5px; }
+    .c { fill: #14294b; } .t { fill: #5b6577; font-size: 11px; } .pk { fill: #b85a12; font-weight: 700; } .fk { fill: #0b6a61; font-weight: 700; }
+    .box { fill: #fff; stroke: #14294b; stroke-width: 1.3; } .rel { stroke: #14294b; stroke-width: 1.4; fill: none; }
+    .card { fill: #14294b; font-size: 12px; font-weight: 700; } .lbl { fill: #5b6577; font-size: 11px; font-style: italic; }
+  </style>
+  <rect width="1000" height="680" fill="#fff"/>
+  <text x="30" y="36" font-size="22" font-weight="700" fill="#14294b">Modelo de datos (SQLite) — diagrama entidad-relación</text>
+  <text x="30" y="56" font-size="12" fill="#5b6577">PK = clave primaria · FK = clave foránea · UQ = único · tipos SQLite: INTEGER / TEXT</text>
+
+  <!-- usuarios -->
+  <g transform="translate(30,75)">
+    <rect class="box" width="260" height="190" rx="6"/><rect class="h" width="260" height="28" rx="6"/><text class="ht" x="12" y="19">usuarios</text>
+    <text x="12" y="48"><tspan class="pk">PK</tspan><tspan class="c"> id</tspan><tspan class="t"> INTEGER</tspan></text>
+    <text x="12" y="68" class="c">nombre <tspan class="t">TEXT NOT NULL</tspan></text>
+    <text x="12" y="88" class="c">correo <tspan class="t">TEXT UQ</tspan></text>
+    <text x="12" y="108" class="c">rol <tspan class="t">estudiante | asesor | coordinacion</tspan></text>
+    <text x="12" y="128" class="c">hash, sal <tspan class="t">SHA-256 + sal aleatoria</tspan></text>
+    <text x="12" y="148" class="c">intentos_fallidos <tspan class="t">INTEGER</tspan></text>
+    <text x="12" y="168" class="c">bloqueado_hasta <tspan class="t">TEXT (fecha-hora)</tspan></text>
+  </g>
+  <!-- asesor_materia -->
+  <g transform="translate(30,320)">
+    <rect class="box" width="260" height="72" rx="6"/><rect class="h" width="260" height="28" rx="6"/><text class="ht" x="12" y="19">asesor_materia</text>
+    <text x="12" y="48"><tspan class="pk">PK</tspan><tspan class="fk"> FK</tspan><tspan class="c"> asesor_id → usuarios</tspan></text>
+    <text x="12" y="66"><tspan class="pk">PK</tspan><tspan class="fk"> FK</tspan><tspan class="c"> materia_id → materias</tspan></text>
+  </g>
+  <!-- materias -->
+  <g transform="translate(30,450)">
+    <rect class="box" width="260" height="72" rx="6"/><rect class="h" width="260" height="28" rx="6"/><text class="ht" x="12" y="19">materias</text>
+    <text x="12" y="48"><tspan class="pk">PK</tspan><tspan class="c"> id</tspan><tspan class="t"> INTEGER</tspan></text>
+    <text x="12" y="66" class="c">nombre <tspan class="t">TEXT UQ</tspan></text>
+  </g>
+  <!-- bitacora -->
+  <g transform="translate(30,560)">
+    <rect class="box" width="260" height="100" rx="6"/><rect class="h" width="260" height="28" rx="6" fill="#5b6577"/><text class="ht" x="12" y="19">bitacora (auditoría)</text>
+    <text x="12" y="48"><tspan class="pk">PK</tspan><tspan class="c"> id</tspan><tspan class="c"> · usuario_id</tspan></text>
+    <text x="12" y="68" class="c">accion, detalle <tspan class="t">TEXT</tspan></text>
+    <text x="12" y="88" class="c">fecha <tspan class="t">TEXT</tspan></text>
+  </g>
+
+  <!-- disponibilidad -->
+  <g transform="translate(370,75)">
+    <rect class="box" width="270" height="190" rx="6"/><rect class="h" width="270" height="28" rx="6"/><text class="ht" x="12" y="19">disponibilidad (bloques de 30 min)</text>
+    <text x="12" y="48"><tspan class="pk">PK</tspan><tspan class="c"> id</tspan></text>
+    <text x="12" y="68"><tspan class="fk">FK</tspan><tspan class="c"> asesor_id → usuarios</tspan></text>
+    <text x="12" y="88" class="c">fecha <tspan class="t">AAAA-MM-DD</tspan></text>
+    <text x="12" y="108" class="c">hora_inicio, hora_fin <tspan class="t">HH:MM</tspan></text>
+    <text x="12" y="128" class="c">modalidad <tspan class="t">Presencial | En línea</tspan></text>
+    <text x="12" y="148" class="c">activo <tspan class="t">0 / 1</tspan></text>
+    <text x="12" y="172" class="t">UQ (asesor_id, fecha, hora_inicio)</text>
+  </g>
+  <!-- citas -->
+  <g transform="translate(370,320)">
+    <rect class="box" width="270" height="250" rx="6" stroke="#f47b20" stroke-width="2"/><rect class="h" width="270" height="28" rx="6" fill="#f47b20"/><text class="ht" x="12" y="19">citas</text>
+    <text x="12" y="48"><tspan class="pk">PK</tspan><tspan class="c"> id</tspan></text>
+    <text x="12" y="68"><tspan class="fk">FK</tspan><tspan class="c"> disponibilidad_id → disponibilidad</tspan></text>
+    <text x="12" y="88"><tspan class="fk">FK</tspan><tspan class="c"> estudiante_id → usuarios</tspan></text>
+    <text x="12" y="108"><tspan class="fk">FK</tspan><tspan class="c"> materia_id → materias</tspan></text>
+    <text x="12" y="128" class="c">motivo <tspan class="t">TEXT NOT NULL</tspan></text>
+    <text x="12" y="148" class="c">estado <tspan class="t">Confirmada | Cancelada |</tspan></text>
+    <text x="64" y="164" class="t">Realizada | No asistió</text>
+    <text x="12" y="184" class="c">nota, creada_en, actualizada_en</text>
+    <text x="12" y="204"><tspan class="fk">FK</tspan><tspan class="c"> actualizada_por → usuarios</tspan></text>
+    <text x="12" y="230" class="t" fill="#b85a12">ÍNDICE ÚNICO (disponibilidad_id)</text>
+    <text x="12" y="244" class="t" fill="#b85a12">WHERE estado = 'Confirmada'  → sin traslapes</text>
+  </g>
+
+  <!-- lista_espera -->
+  <g transform="translate(710,75)">
+    <rect class="box" width="260" height="170" rx="6"/><rect class="h" width="260" height="28" rx="6"/><text class="ht" x="12" y="19">lista_espera</text>
+    <text x="12" y="48"><tspan class="pk">PK</tspan><tspan class="c"> id</tspan></text>
+    <text x="12" y="68"><tspan class="fk">FK</tspan><tspan class="c"> disponibilidad_id</tspan></text>
+    <text x="12" y="88"><tspan class="fk">FK</tspan><tspan class="c"> estudiante_id · </tspan><tspan class="fk">FK</tspan><tspan class="c"> materia_id</tspan></text>
+    <text x="12" y="108" class="c">creada_en, notificado_en</text>
+    <text x="12" y="128" class="c">estado <tspan class="t">Esperando | Notificado |</tspan></text>
+    <text x="62" y="144" class="t">Expirado | Atendido</text>
+    <text x="12" y="162" class="t">UQ (disponibilidad_id, estudiante_id)</text>
+  </g>
+  <!-- notificaciones -->
+  <g transform="translate(710,320)">
+    <rect class="box" width="260" height="190" rx="6"/><rect class="h" width="260" height="28" rx="6" fill="#0fa89a"/><text class="ht" x="12" y="19">notificaciones (correo)</text>
+    <text x="12" y="48"><tspan class="pk">PK</tspan><tspan class="c"> id</tspan></text>
+    <text x="12" y="68"><tspan class="fk">FK</tspan><tspan class="c"> usuario_id → usuarios</tspan></text>
+    <text x="12" y="88"><tspan class="fk">FK</tspan><tspan class="c"> cita_id → citas (opcional)</tspan></text>
+    <text x="12" y="108" class="c">tipo <tspan class="t">Confirmación | Recordatorio | …</tspan></text>
+    <text x="12" y="128" class="c">asunto, cuerpo <tspan class="t">TEXT</tspan></text>
+    <text x="12" y="148" class="c">programada_para <tspan class="t">TEXT</tspan></text>
+    <text x="12" y="168" class="c">enviada_en <tspan class="t">NULL = en cola</tspan></text>
+  </g>
+
+  <!-- relaciones -->
+  <path class="rel" d="M290,140 L370,140"/><text class="card" x="296" y="134">1</text><text class="card" x="356" y="134">N</text><text class="lbl" x="300" y="158">publica</text>
+  <path class="rel" d="M160,265 L160,320"/><text class="card" x="166" y="282">1</text><text class="card" x="166" y="316">N</text>
+  <path class="rel" d="M160,450 L160,392"/><text class="card" x="166" y="446">1</text><text class="card" x="166" y="408">N</text>
+  <path class="rel" d="M505,265 L505,320"/><text class="card" x="511" y="282">1</text><text class="card" x="511" y="316">0..N</text><text class="lbl" x="550" y="300">se reserva en</text>
+  <path class="rel" d="M290,240 C330,240 330,410 370,410"/><text class="card" x="296" y="234">1</text><text class="card" x="352" y="404">N</text><text class="lbl" x="334" y="298">reserva</text>
+  <path class="rel" d="M290,490 C330,490 330,430 370,430"/><text class="card" x="296" y="484">1</text><text class="card" x="356" y="448">N</text>
+  <path class="rel" d="M640,180 L710,180"/><text class="card" x="646" y="174">1</text><text class="card" x="688" y="174">N</text>
+  <path class="rel" d="M640,400 L710,400"/><text class="card" x="646" y="394">1</text><text class="card" x="680" y="394">0..N</text><text class="lbl" x="650" y="418">genera</text>
+</svg>

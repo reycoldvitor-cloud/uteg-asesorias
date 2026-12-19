@@ -1,0 +1,22 @@
+﻿[
+    {
+        "archivo":  "datos.js",
+        "lineas":  270,
+        "lineas_cubiertas":  220,
+        "pct_lineas":  81.5,
+        "funciones":  55,
+        "funciones_cubiertas":  42,
+        "pct_funciones":  76.4,
+        "lineas_no_cubiertas":  "103,109,110,111,112,114,115,116,117,118,151,152,155,170,192,193,194,195,196,197,198,199,257,258,259,260,261,263,264,265,266,267,302,303,304,335,336,337,338,339,346,347,348,353,354,355,356,357,358,367"
+    },
+    {
+        "archivo":  "servicios.js",
+        "lineas":  258,
+        "lineas_cubiertas":  245,
+        "pct_lineas":  95,
+        "funciones":  36,
+        "funciones_cubiertas":  32,
+        "pct_funciones":  88.9,
+        "lineas_no_cubiertas":  "131,132,133,134,135,136,137,138,178,179,306,331,344"
+    }
+]

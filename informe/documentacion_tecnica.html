@@ -1,0 +1,478 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>UTEG Asesorías — Informe final</title>
+<style>
+  body { font-family: Calibri, "Segoe UI", Arial, sans-serif; font-size: 11pt; color: #1b2a41; line-height: 1.35; }
+  h1 { font-family: Calibri, Arial, sans-serif; font-size: 18pt; color: #14294b; margin: 18pt 0 6pt; page-break-after: avoid; }
+  h2 { font-family: Calibri, Arial, sans-serif; font-size: 13.5pt; color: #0b7a70; margin: 14pt 0 4pt; page-break-after: avoid; }
+  h3 { font-family: Calibri, Arial, sans-serif; font-size: 11.5pt; color: #14294b; margin: 10pt 0 3pt; page-break-after: avoid; }
+  p { margin: 0 0 6pt; text-align: justify; }
+  li { margin-bottom: 2pt; }
+  table.t { border-collapse: collapse; width: 100%; margin: 4pt 0 8pt; font-size: 9.5pt; }
+  table.t th { background: #14294b; color: #ffffff; text-align: left; padding: 4pt 5pt; border: 1px solid #14294b; }
+  table.t td { padding: 3pt 5pt; border: 1px solid #c8d0dc; vertical-align: top; }
+  table.t tr.alt td { background: #f2f5f9; }
+  .ok { color: #0b7a70; font-weight: bold; }
+  .no { color: #c0392b; font-weight: bold; }
+  .par { color: #b85a12; font-weight: bold; }
+  .fig { text-align: center; margin: 6pt 0 2pt; }
+  .pie { text-align: center; font-size: 9pt; color: #5b6577; font-style: italic; margin: 0 0 10pt; }
+  .nota { background: #e3f6f4; border-left: 4px solid #0fa89a; padding: 5pt 8pt; margin: 6pt 0 8pt; font-size: 10pt; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; color: #0b5a52; }
+  .salto { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<!-- ======================= PORTADA ======================= -->
+<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">
+<tr><td style="background:#14294b; padding:28pt 26pt 30pt 26pt;">
+  <p style="color:#ffffff; font-size:11pt; font-weight:bold; margin:0;">CENTRO UNIVERSITARIO UTEG</p>
+  <p style="color:#c9d3e6; font-size:10pt; margin:0 0 30pt; text-align:left;">Licenciatura · Ingeniería de Software</p>
+  <p style="color:#ffffff; font-size:30pt; font-weight:bold; margin:0;">UTEG Asesorías</p>
+  <p style="color:#ffffff; font-size:13pt; margin:4pt 0 0; text-align:left;">Sistema de control de asesorías y citas académicas<br>para estudiantes de Centro Universitario UTEG</p>
+</td></tr>
+<tr><td style="background:#0fa89a; height:6pt; font-size:2pt;">&nbsp;</td></tr>
+</table>
+<p style="font-size:17pt; font-weight:bold; color:#14294b; margin:22pt 0 2pt; text-align:left;">Desarrollo de un Proyecto de Software Fase por Fase</p>
+<p style="font-size:11.5pt; color:#5b6577; margin:0 0 26pt; text-align:left;">Informe final: diseño, desarrollo, pruebas y calidad del prototipo funcional</p>
+<table width="100%" cellpadding="6" style="border-collapse:collapse; font-size:11pt;">
+  <tr><td width="30%" style="border-bottom:1px solid #c8d0dc; color:#0b7a70; font-weight:bold;">ESTUDIANTE</td><td style="border-bottom:1px solid #c8d0dc;">Victor Omar Reyes de la Rosa</td></tr>
+  <tr><td style="border-bottom:1px solid #c8d0dc; color:#0b7a70; font-weight:bold;">MATRÍCULA</td><td style="border-bottom:1px solid #c8d0dc;">U99408128</td></tr>
+  <tr><td style="border-bottom:1px solid #c8d0dc; color:#0b7a70; font-weight:bold;">ASIGNATURA</td><td style="border-bottom:1px solid #c8d0dc;">Ingeniería de Software (INGE-00031-1251)</td></tr>
+  <tr><td style="border-bottom:1px solid #c8d0dc; color:#0b7a70; font-weight:bold;">PROFESOR</td><td style="border-bottom:1px solid #c8d0dc;">Julio César Cosgalla Escalante</td></tr>
+  <tr><td style="border-bottom:1px solid #c8d0dc; color:#0b7a70; font-weight:bold;">ACTIVIDAD</td><td style="border-bottom:1px solid #c8d0dc;">Producto transversal · Entrega Final</td></tr>
+  <tr><td style="border-bottom:1px solid #c8d0dc; color:#0b7a70; font-weight:bold;">FECHA</td><td style="border-bottom:1px solid #c8d0dc;">18 de diciembre de 2026</td></tr>
+</table>
+
+<p class="salto" style="font-family:Calibri,Arial,sans-serif;font-size:18pt;font-weight:bold;color:#14294b;margin:18pt 0 6pt;text-align:left;">Índice</p>
+<p>[[INDICE]]</p>
+
+<!-- ======================= 1 ======================= -->
+<h1 class="salto">1. Introducción</h1>
+<p>En la Entrega Parcial se transformó una necesidad expresada en lenguaje natural —“quiero reservar una asesoría sin ir a coordinación”— en un catálogo de 10 requisitos funcionales y 9 requisitos no funcionales, de interfaz y restricciones, todos con criterio de aceptación, prioridad MoSCoW y trazabilidad hacia casos de uso y pruebas. Este informe documenta la segunda mitad del ciclo de vida: cómo esos requisitos se convirtieron en un <b>diseño</b>, en un <b>prototipo funcional</b> construido con un lenguaje de programación y un gestor de base de datos reales, en una batería de <b>pruebas</b> ejecutadas con resultados medibles y, finalmente, en una <b>evaluación de la calidad</b> contra estándares y métricas definidas de antemano.</p>
+<p>Después de resumir los requisitos de partida y la metodología (capítulos 2 y 3), el documento sigue la numeración de la actividad: diseño de software (capítulo 4, temas 4.1 a 4.4), desarrollo (capítulo 5), pruebas (capítulo 6) y calidad (capítulo 7). Se añade el guion de la presentación final con la demostración del prototipo, las conclusiones y, en anexos, un manual rápido de uso, la matriz de trazabilidad completa y la estructura de los entregables. Todas las cifras de pruebas, rendimiento y cobertura que se reportan provienen de ejecuciones reales del prototipo; los archivos de evidencia se entregan junto con este informe.</p>
+<div class="nota"><b>Alcance del prototipo.</b> El prototipo implementa los 10 requisitos funcionales (incluido RF-09, de prioridad <i>Could</i>) y verifica los no funcionales que pueden medirse sin un servidor en producción. Lo que depende de infraestructura (HTTPS, disponibilidad mensual, envío real por SMTP, prueba con usuarios reales) se declara explícitamente como pendiente para el piloto, con su forma de verificación.</div>
+
+<!-- ======================= 2 ======================= -->
+<h1>2. Punto de partida: requisitos de la Entrega Parcial</h1>
+<p>El diseño parte del catálogo aprobado en la Entrega Parcial. La tabla resume los requisitos funcionales con su prioridad y el caso de uso que los realiza; los requisitos no funcionales se retoman en las secciones de pruebas y calidad, donde se mide su cumplimiento.</p>
+<table class="t">
+<tr><th width="9%">ID</th><th width="34%">Requisito funcional</th><th width="9%">Prior.</th><th width="12%">Caso de uso</th><th>Regla de negocio clave</th></tr>
+<tr><td>RF-01</td><td>Acceso por rol</td><td>Must</td><td>CU-00</td><td>Correo institucional; 5 intentos fallidos bloquean 15 min</td></tr>
+<tr class="alt"><td>RF-02</td><td>Registrar disponibilidad</td><td>Must</td><td>CU-01</td><td>Bloques de 30 min sin traslape</td></tr>
+<tr><td>RF-03</td><td>Consultar disponibilidad</td><td>Must</td><td>CU-02</td><td>Solo horarios libres y futuros; filtros exactos</td></tr>
+<tr class="alt"><td>RF-04</td><td>Reservar cita</td><td>Must</td><td>CU-03</td><td>Rechazar horario ocupado o cita simultánea</td></tr>
+<tr><td>RF-05</td><td>Cancelar o reprogramar</td><td>Must</td><td>CU-04</td><td>Solo con ≥ 24 h; si no, rechazar y avisar a coordinación</td></tr>
+<tr class="alt"><td>RF-06</td><td>Notificaciones y recordatorio</td><td>Should</td><td>CU-09</td><td>Aviso inmediato y recordatorio 24 h antes</td></tr>
+<tr><td>RF-07</td><td>Registrar asistencia</td><td>Should</td><td>CU-05</td><td>Solo el asesor; queda con fecha y autor</td></tr>
+<tr class="alt"><td>RF-08</td><td>Consultar historial</td><td>Should</td><td>CU-07</td><td>Solo citas propias, ordenadas por fecha</td></tr>
+<tr><td>RF-09</td><td>Lista de espera</td><td>Could</td><td>CU-08</td><td>Aviso al primero; reserva 2 h; luego pasa al siguiente</td></tr>
+<tr class="alt"><td>RF-10</td><td>Reporte de demanda</td><td>Should</td><td>CU-06</td><td>Totales por materia y asesor coinciden con los registros</td></tr>
+</table>
+<p>Del modelo de análisis se heredan los actores (estudiante, asesor, coordinación y servicio de correo), las entidades del dominio (Estudiante, Asesor, Materia, Disponibilidad, Cita y Notificación) y el ciclo de vida de la cita (Solicitada → Confirmada → Realizada, Cancelada o No asistió). Durante el diseño se agregaron dos casos de uso que estaban implícitos en el catálogo: <b>CU-00 Iniciar sesión</b> (RF-01) y <b>CU-08 Unirse a la lista de espera</b> (RF-09), además de <b>CU-07 Consultar historial</b> (RF-08) y <b>CU-09 Enviar notificación</b> (RF-06).</p>
+
+<!-- ======================= 3 ======================= -->
+<h1>3. Metodología aplicada en las fases finales</h1>
+<p>Se mantuvo la metodología híbrida definida en la Entrega Parcial: Scrum para organizar el trabajo en iteraciones cortas con un incremento demostrable, Kanban para visualizar el flujo de tareas (Por hacer → En curso → En revisión → Hecho) y un hito de seguridad antes de la entrega. Las fases de diseño, desarrollo, pruebas y calidad no se ejecutaron en cascada: cada iteración diseñó, construyó y probó una parte del sistema, y la evaluación de calidad se alimentó de las mediciones de todas ellas.</p>
+<table class="t">
+<tr><th width="16%">Iteración</th><th width="42%">Objetivo e incremento</th><th>Control de calidad al cerrar</th></tr>
+<tr><td>1 · Datos</td><td>Modelo de datos, esquema SQLite con restricciones e índices, y repositorio de acceso a datos.</td><td>Revisión de normalización e integridad (índice único de citas).</td></tr>
+<tr class="alt"><td>2 · Negocio</td><td>Reglas de RF-01 a RF-10 en la capa de servicios, con su batería de pruebas automatizadas.</td><td>Pruebas unitarias y de integración; registro de defectos (DEF-01 y DEF-02).</td></tr>
+<tr><td>3 · Interfaz</td><td>Pantallas por rol, mensajes de error, datos de demostración y vista móvil.</td><td>Prueba de humo de la interfaz y revisión en móvil (DEF-03 a DEF-05).</td></tr>
+<tr class="alt"><td>4 · Cierre</td><td>Regresión completa, medición de cobertura y rendimiento, evaluación de calidad y documentación.</td><td>Definición de terminado de la Entrega Parcial e hito de seguridad (roles, hash, XSS).</td></tr>
+</table>
+<!-- ======================= 4 ======================= -->
+<h1 class="salto">4. Diseño de software</h1>
+<p>El diseño responde a la pregunta de control definida en la Entrega Parcial para esta fase: <i>¿es coherente con los requisitos?</i> Cada decisión se justifica por un requisito o atributo de calidad y se registra en la matriz de trazabilidad (Anexo B). Se siguió la estructura de una descripción de diseño de software en la línea de IEEE 1016: vista arquitectónica, vista de procesos (comportamiento), vista de datos y vista de interfaz.</p>
+
+<h2>4.1 Diseño arquitectónico</h2>
+<p><b>Estilo elegido: arquitectura en tres capas</b> (presentación, lógica de negocio y datos), ya prevista en la Entrega Parcial. Cada capa solo se comunica con la inmediata inferior, lo que da bajo acoplamiento y alta cohesión: las reglas de negocio no dependen de cómo se dibuja la pantalla ni de qué gestor de base de datos se use.</p>
+<p class="fig"><img src="img/d1_arquitectura.png" width="620" height="372"></p>
+<p class="pie">Figura 1. Arquitectura en tres capas del prototipo y su evolución prevista a producción.</p>
+<table class="t">
+<tr><th width="22%">Decisión de diseño</th><th width="40%">Justificación (requisito o atributo)</th><th>Alternativa descartada y motivo</th></tr>
+<tr><td>Tres capas con un único módulo de acceso a datos (<code>Repositorio</code>)</td><td>Mantenibilidad (RNF-05): toda la persistencia, y todo el SQL, vive en un solo archivo; cambiar SQLite por PostgreSQL solo afecta esa capa.</td><td>Monolito con SQL en la interfaz: rápido de escribir, pero acopla reglas y pantallas e impide probarlas por separado.</td></tr>
+<tr class="alt"><td>Reglas de negocio en una clase <code>Servicios</code> sin dependencias de interfaz</td><td>Funcionalidad: las reglas (sin traslapes, 24 h) deben cumplirse en el 100 % de los casos de prueba; aislarlas permite probarlas automáticamente.</td><td>Validar solo en el formulario: el usuario podría saltarse la regla; la validación del lado del cliente no es suficiente.</td></tr>
+<tr><td>Inyección del repositorio y de la hora actual (<code>ahora</code>) como parámetros</td><td>Facilita la prueba (testabilidad): las reglas de 24 h, recordatorios y vencimientos se prueban con un reloj fijo y resultados repetibles.</td><td>Leer el reloj del sistema dentro de cada regla: las pruebas dependerían del día y hora de ejecución.</td></tr>
+<tr class="alt"><td>Errores de negocio tipificados (<code>ErrorNegocio</code> con código y mensaje)</td><td>Usabilidad y RI-01: cada rechazo tiene un mensaje claro para el usuario y un código estable para las pruebas.</td><td>Mensajes genéricos (“error”) o códigos técnicos visibles al usuario.</td></tr>
+<tr><td>Integridad doble: validación en la capa de negocio y restricciones en la base</td><td>Fiabilidad y OE-1 (cero citas duplicadas): un índice único parcial impide dos citas confirmadas en el mismo bloque aunque una regla fallara.</td><td>Confiar solo en el código: un error de programación podría duplicar citas.</td></tr>
+<tr class="alt"><td>Servicio de correo y programador de tareas como componentes separados</td><td>RF-06 y RF-09: los avisos se encolan en la tabla <code>notificaciones</code> y un proceso periódico los envía; cambiar de proveedor de correo es mantenimiento adaptativo localizado.</td><td>Enviar correo dentro de la transacción de reserva: si el proveedor falla, se perdería la cita.</td></tr>
+</table>
+<p><b>Prototipo frente a producción.</b> La Entrega Parcial definió como tecnología objetivo React, Node.js y PostgreSQL. Para el prototipo se mantuvo la misma arquitectura, pero las tres capas se ejecutan en el navegador con SQLite compilado a WebAssembly (sql.js). Así el prototipo puede demostrarse sin instalar servidor ni base de datos, que es la meta de un prototipo de validación. La sección 5 justifica la elección y la Figura 1 muestra el punto exacto de sustitución: solo la capa de datos cambia por una API REST.</p>
+<h3>Diseño detallado: diagrama de clases</h3>
+<p>El diagrama de clases (Figura 2) separa las clases del dominio, que se convierten en tablas, de las clases de diseño que implementan las capas. Las multiplicidades reflejan las reglas: un asesor publica muchos bloques; un bloque tiene como máximo una cita confirmada a la vez (aunque conserva el historial de citas canceladas); una cita genera varias notificaciones.</p>
+<p class="fig"><img src="img/d3_clases.png" width="620" height="397"></p>
+<p class="pie">Figura 2. Diagrama de clases: dominio (izquierda) y clases de diseño por capa (derecha).</p>
+
+<h2>4.2 Diseño de procesos</h2>
+<p>Los procesos se modelaron con cuatro vistas UML complementarias: casos de uso (qué hace el sistema y para quién), actividad (el flujo del proceso de negocio con sus decisiones), secuencia (cómo colaboran los objetos de las tres capas) y estados (ciclo de vida de la cita).</p>
+<p class="fig"><img src="img/d2_casos_uso.png" width="620" height="372"></p>
+<p class="pie">Figura 3. Diagrama de casos de uso. CU-03 incluye el envío de notificación; CU-08 extiende a CU-03 cuando el horario está ocupado.</p>
+<h3>Especificación de los casos de uso críticos</h3>
+<table class="t">
+<tr><th width="18%">Elemento</th><th width="41%">CU-03 Reservar cita (RF-04)</th><th>CU-04 Cancelar o reprogramar (RF-05)</th></tr>
+<tr><td>Actor principal</td><td>Estudiante</td><td>Estudiante (cancelar o reprogramar) o asesor (cancelar)</td></tr>
+<tr class="alt"><td>Precondición</td><td>Sesión iniciada con rol estudiante; existe al menos un bloque libre y futuro.</td><td>La cita está en estado Confirmada y pertenece al actor.</td></tr>
+<tr><td>Flujo principal</td><td>1. Filtra horarios. 2. El sistema muestra solo bloques libres y futuros. 3. Elige un bloque, la materia y escribe el motivo. 4. El sistema valida y guarda la cita en una transacción. 5. Envía la confirmación a estudiante y asesor y programa el recordatorio.</td><td>1. Elige la cita en «Mis citas». 2. El sistema verifica que falten al menos 24 h. 3. Cancela (o crea la nueva cita y cancela la anterior). 4. Libera el horario, anula el recordatorio, notifica y avisa al primero de la lista de espera.</td></tr>
+<tr class="alt"><td>Flujos alternos</td><td>4a. Horario ocupado: rechazo y ofrecimiento de lista de espera. 4b. Ya tiene cita a esa hora: rechazo. 4c. Materia no impartida o motivo vacío: mensaje y corrección.</td><td>2a. Faltan menos de 24 h: rechazo con mensaje claro y alerta a coordinación. 3a. Nuevo horario ocupado o simultáneo: rechazo sin modificar la cita original.</td></tr>
+<tr><td>Postcondición</td><td>Cita Confirmada; 2 confirmaciones enviadas y 2 recordatorios en cola.</td><td>Cita Cancelada (o reprogramada) y horario libre de nuevo.</td></tr>
+<tr class="alt"><td>Pruebas</td><td>CP-04, CP-04b, CP-04c, CP-04d, CP-04e</td><td>CP-05, CP-05b, CP-06, CP-06b</td></tr>
+</table>
+<p class="fig"><img src="img/d6_proceso_reserva.png" width="620" height="446"></p>
+<p class="pie">Figura 4. Diagrama de actividad del proceso «Reservar cita», con carriles por participante.</p>
+<p class="fig"><img src="img/d7_secuencia_reserva.png" width="620" height="397"></p>
+<p class="pie">Figura 5. Diagrama de secuencia de la reserva: interacción entre las tres capas y la base de datos.</p>
+<p class="fig"><img src="img/d5_estados_cita.png" width="620" height="347"></p>
+<p class="pie">Figura 6. Diagrama de estados de la cita, con eventos, condiciones de guarda y acciones.</p>
+<p>El diagrama de estados aclaró dos decisiones de diseño. Primero, <i>Solicitada</i> es un estado transitorio que no se guarda: si la validación falla, no queda registro basura en la base. Segundo, <i>reprogramar</i> no es un estado nuevo, sino la combinación atómica de cancelar la cita original (con nota “Reprogramada”) y crear otra confirmada. Esto conserva el historial completo para el reporte de demanda.</p>
+
+<h2>4.3 Diseño de la base de datos</h2>
+<p>El modelo lógico se derivó del modelo de dominio y se normalizó a <b>tercera forma normal</b>: cada tabla describe una sola entidad, los atributos dependen solo de la clave y la relación muchos a muchos entre asesores y materias se resolvió con la tabla asociativa <code>asesor_materia</code>. Los cinco actores y entidades del análisis se convirtieron en ocho tablas: seis de dominio, una asociativa y una de auditoría.</p>
+<p class="fig"><img src="img/d4_modelo_datos.png" width="620" height="422"></p>
+<p class="pie">Figura 7. Modelo entidad-relación implementado en SQLite.</p>
+<h3>Diccionario de datos (tablas principales)</h3>
+<table class="t">
+<tr><th width="16%">Tabla</th><th width="22%">Campo</th><th width="20%">Tipo / restricción</th><th>Descripción y regla asociada</th></tr>
+<tr><td rowspan="4">usuarios</td><td>correo</td><td>TEXT UNIQUE</td><td>Correo institucional (@uteg.edu.mx); identificador de acceso (RF-01).</td></tr>
+<tr><td>rol</td><td>TEXT CHECK</td><td>estudiante | asesor | coordinacion; determina las funciones permitidas (RNF-03).</td></tr>
+<tr><td>hash, sal</td><td>TEXT</td><td>SHA-256 de la contraseña con sal aleatoria de 16 bytes; nunca se guarda en texto plano.</td></tr>
+<tr><td>intentos_fallidos, bloqueado_hasta</td><td>INTEGER, TEXT</td><td>Contador y fin del bloqueo temporal de 15 min.</td></tr>
+<tr class="alt"><td rowspan="3">disponibilidad</td><td>fecha, hora_inicio, hora_fin</td><td>TEXT</td><td>Bloque de 30 min entre 07:00 y 22:00 h.</td></tr>
+<tr class="alt"><td>modalidad</td><td>TEXT CHECK</td><td>Presencial | En línea.</td></tr>
+<tr class="alt"><td>(asesor_id, fecha, hora_inicio)</td><td>UNIQUE</td><td>Un asesor no puede publicar dos bloques que inicien a la misma hora.</td></tr>
+<tr><td rowspan="3">citas</td><td>estado</td><td>TEXT CHECK</td><td>Confirmada | Cancelada | Realizada | No asistió.</td></tr>
+<tr><td>actualizada_por, actualizada_en</td><td>FK, TEXT</td><td>Autor y fecha del último cambio de estado (RF-07).</td></tr>
+<tr><td>ux_cita_bloque_confirmada</td><td>Índice único parcial</td><td><code>UNIQUE (disponibilidad_id) WHERE estado = 'Confirmada'</code>: cero citas duplicadas por diseño (OE-1).</td></tr>
+<tr class="alt"><td>notificaciones</td><td>programada_para, enviada_en</td><td>TEXT</td><td>Cola de correos: <code>enviada_en</code> nulo indica pendiente; el recordatorio se programa 24 h antes.</td></tr>
+<tr><td>lista_espera</td><td>estado, notificado_en</td><td>TEXT CHECK</td><td>Esperando | Notificado | Expirado | Atendido; el aviso caduca a las 2 h.</td></tr>
+<tr class="alt"><td>bitacora</td><td>accion, detalle, fecha</td><td>TEXT</td><td>Auditoría de acciones relevantes (inicio de sesión, reserva, cambios, bloqueos).</td></tr>
+</table>
+<p><b>Integridad y rendimiento.</b> Se activaron las claves foráneas (<code>PRAGMA foreign_keys = ON</code>), restricciones <code>CHECK</code> para los dominios de valores, índices por estudiante y por fecha y hora para las consultas de disponibilidad (RNF-01), y todas las operaciones de escritura se ejecutan dentro de transacciones <code>BEGIN … COMMIT</code> con <code>ROLLBACK</code> ante cualquier error. Así, “ninguna cita confirmada se pierde” (meta de fiabilidad) y una reserva nunca queda a medias.</p>
+
+<h2>4.4 Diseño de la interfaz de usuario</h2>
+<p>La interfaz se diseñó para cumplir RNF-04 (un estudiante nuevo reserva en menos de 3 minutos sin capacitación) y RNF-06 (funciona desde 360 px de ancho). Se aplicaron las heurísticas de usabilidad de Nielsen y criterios básicos de accesibilidad de WCAG 2.1:</p>
+<ul>
+<li><b>Una pantalla por tarea y por rol.</b> Cada rol ve solo sus pestañas: el estudiante, «Buscar asesoría · Mis citas · Notificaciones»; el asesor, «Mi disponibilidad · Mi agenda · Notificaciones»; coordinación, «Reporte de demanda · Citas · Bandeja de correos · Bitácora».</li>
+<li><b>Prevención de errores.</b> Solo se ofrecen horarios libres y futuros, las horas se eligen de una lista alineada a bloques de 30 min y las fechas pasadas están deshabilitadas en el calendario.</li>
+<li><b>Mensajes comprensibles (RI-01).</b> Cada rechazo explica qué pasó y qué hacer; por ejemplo: «Solo puede cancelar o reprogramar con al menos 24 h de anticipación. Coordinación fue notificada; comuníquese con su asesor».</li>
+<li><b>Visibilidad del estado.</b> Las etiquetas de color muestran el estado de la cita y del bloque, hay un contador de notificaciones y se confirma cada acción con un aviso.</li>
+<li><b>Consistencia visual.</b> Se usó la paleta institucional de la Entrega Parcial (azul marino, verde azulado y naranja como acento de acción) y la tipografía del sistema.</li>
+<li><b>Diseño adaptable.</b> Por debajo de 720 px, los formularios se apilan y cada fila de tabla se presenta como tarjeta con etiquetas.</li>
+</ul>
+<p>El flujo de reserva requiere <b>tres acciones</b>: filtrar (opcional), pulsar «Reservar» y confirmar escribiendo el motivo. Las figuras 8 a 13 muestran las pantallas implementadas, capturadas del prototipo en ejecución.</p>
+<p class="fig"><img src="img/01_acceso.png" width="560" height="332"></p>
+<p class="pie">Figura 8. Inicio de sesión con correo institucional, cuentas de demostración y aviso de privacidad (RF-01, RR-01).</p>
+<p class="fig"><img src="img/02_buscar.png" width="560" height="394"></p>
+<p class="pie">Figura 9. Búsqueda de asesoría con filtros por materia, asesor, fecha y modalidad (RF-03).</p>
+<p class="fig"><img src="img/03_reservar.png" width="560" height="332"></p>
+<p class="pie">Figura 10. Confirmación de reserva: materia y motivo (RF-04).</p>
+<p class="fig"><img src="img/04_mis_citas.png" width="560" height="429"></p>
+<p class="pie">Figura 11. «Mis citas»: próximas citas con acciones para reprogramar o cancelar (RF-05, RF-08).</p>
+<p class="fig"><img src="img/05_disponibilidad.png" width="560" height="394"></p>
+<p class="pie">Figura 12. Vista del asesor: publicación de bloques y estado libre u ocupado (RF-02).</p>
+<p class="fig"><img src="img/07_reporte.png" width="469" height="440"></p>
+<p class="pie">Figura 13. Reporte de demanda por materia y asesor para coordinación (RF-10).</p>
+
+<!-- ======================= 5 ======================= -->
+<h1 class="salto">5. Desarrollo de software</h1>
+<h2>5.1 Lenguaje de programación y entorno de desarrollo</h2>
+<table class="t">
+<tr><th width="20%">Criterio</th><th width="40%">JavaScript (ES2020) + HTML5 + CSS3 — elegido</th><th>Alternativas evaluadas</th></tr>
+<tr><td>Coherencia con la Entrega Parcial</td><td>Es el lenguaje de la pila objetivo (React y Node.js): el código de negocio se reutiliza al pasar a producción.</td><td>Python o Java: obligarían a reescribir las reglas para la versión web.</td></tr>
+<tr class="alt"><td>Portabilidad (RNF-06)</td><td>Se ejecuta en cualquier navegador vigente, de escritorio o móvil, sin instalación.</td><td>Aplicación de escritorio: exige instalar en cada equipo.</td></tr>
+<tr><td>Costo (RR-02)</td><td>Gratuito y de código abierto; editor VS Code.</td><td>Herramientas con licencia.</td></tr>
+<tr class="alt"><td>Curva de aprendizaje y demostración</td><td>Conocido por el equipo; el prototipo se abre con doble clic en <code>index.html</code>.</td><td>Framework completo (React): más estructura, pero más configuración para un prototipo.</td></tr>
+</table>
+<p>Se usó JavaScript estándar, sin frameworks, para que el prototipo no dependa de herramientas de compilación. Las convenciones adoptadas fueron: nombres en español alineados con el vocabulario del dominio (<code>reservarCita</code>, <code>bloquesLibres</code>), módulos con patrón IIFE y modo estricto, una función por regla y constantes de negocio centralizadas en el objeto <code>REGLAS</code>. Las herramientas CASE fueron las previstas en la Entrega Parcial: VS Code como entorno, diagramas UML versionados como archivos SVG (exportables a draw.io) y Microsoft Edge con sus herramientas de desarrollo para depuración, cobertura y medición.</p>
+
+<h2>5.2 Gestor de base de datos</h2>
+<p>Se eligió <b>SQLite 3</b>, ejecutado en el navegador mediante <b>sql.js</b> (SQLite compilado a WebAssembly, versión 1.10.3). Las razones fueron:</p>
+<ul>
+<li>Es un gestor relacional real, con SQL estándar, transacciones ACID, claves foráneas, restricciones <code>CHECK</code> e índices únicos parciales, las mismas garantías que se usarán en PostgreSQL.</li>
+<li>No requiere servidor: el archivo de la base se guarda en el almacenamiento local del navegador después de cada <code>COMMIT</code> y sobrevive al cierre de la página.</li>
+<li>El esquema es portable a PostgreSQL con cambios mínimos de tipos; las consultas usan SQL estándar.</li>
+<li>Las pruebas automatizadas crean una base nueva en memoria para cada caso, lo que las hace aisladas y repetibles.</li>
+</ul>
+<p><b>Limitación declarada:</b> en el prototipo, la base es local a cada navegador. En el piloto se reemplaza por PostgreSQL en un servidor con respaldo diario (RNF-02); por diseño, ese cambio solo afecta a <code>datos.js</code>.</p>
+
+<h2>5.3 Construcción del prototipo funcional</h2>
+<p>La construcción siguió el ciclo iterativo definido en la metodología híbrida: primero la capa de datos con su esquema, luego las reglas de negocio con sus pruebas, después la interfaz por rol y, al final, la integración y las pruebas de sistema. Cada defecto encontrado se corrigió y se volvió a ejecutar la batería completa (sección 6.5).</p>
+<table class="t">
+<tr><th width="25%">Archivo (capa)</th><th width="11%">Líneas de código*</th><th>Responsabilidad</th></tr>
+<tr><td><code>js/datos.js</code> (datos)</td><td>325</td><td>Esquema SQL, clase <code>Repositorio</code> con consultas con nombre, transacciones y persistencia.</td></tr>
+<tr class="alt"><td><code>js/servicios.js</code> (negocio)</td><td>306</td><td>Clase <code>Servicios</code>: 16 operaciones públicas, 52 validaciones con 27 códigos de error.</td></tr>
+<tr><td><code>js/app.js</code> (presentación)</td><td>465</td><td>Pantallas por rol, formularios, diálogos, mensajes y vista móvil.</td></tr>
+<tr class="alt"><td><code>css/estilos.css</code> e <code>index.html</code></td><td>150</td><td>Estilo institucional y diseño adaptable.</td></tr>
+<tr><td><code>js/semilla.js</code></td><td>68</td><td>Datos ficticios de demostración: 7 usuarios, 5 materias y unas 400 citas.</td></tr>
+<tr class="alt"><td><code>js/pruebas.js</code> y <code>pruebas.html</code></td><td>338</td><td>25 casos automatizados y su ejecutor.</td></tr>
+<tr><td colspan="3" style="font-size:8.5pt;">* Líneas no vacías y sin comentarios, contadas sobre la versión final. Código de producto (sin pruebas ni semilla): 1,246 líneas.</td></tr>
+</table>
+<h3>Implementación de las reglas críticas</h3>
+<p>El fragmento siguiente muestra cómo la capa de negocio aplica la regla de 24 h (RF-05) y genera el aviso a coordinación antes de rechazar. La regla usa la constante <code>REGLAS.HORAS_ANTICIPACION_CAMBIO</code>, de modo que un cambio de política se hace en un solo lugar.</p>
+<p style="font-family:Consolas,monospace; font-size:8.5pt; background:#f4f6fa; padding:6pt; text-align:left;">const horas = horasEntre(ahora, parse(c.fecha, c.hora_inicio));<br>
+if (horas &lt; REGLAS.HORAS_ANTICIPACION_CAMBIO) {<br>
+&nbsp;&nbsp;this._alertarCoordinacion('Intento de cambio con menos de 24 h', …, ahora);<br>
+&nbsp;&nbsp;falla('FUERA_DE_PLAZO', 'Solo puede cancelar o reprogramar con al menos 24 h de anticipación. …');<br>
+}</p>
+<p>La regla “sin traslapes” se aplica en dos niveles: <code>reservarCita</code> consulta si el bloque ya tiene una cita confirmada y si el estudiante tiene otra cita a esa hora; si dos reservas llegaran a la vez, el índice único parcial de la base rechaza la segunda y el servicio traduce el error a un mensaje comprensible (<code>HORARIO_OCUPADO</code>).</p>
+<h3>Funcionalidad entregada</h3>
+<table class="t">
+<tr><th width="9%">ID</th><th width="30%">Operación implementada</th><th width="27%">Pantalla</th><th width="20%">Pruebas</th><th>Estado</th></tr>
+<tr><td>RF-01</td><td><code>iniciarSesion</code>, <code>registrarUsuario</code></td><td>Inicio de sesión</td><td>CP-01, 01b, 01c, 01d</td><td class="ok">Implementado</td></tr>
+<tr class="alt"><td>RF-02</td><td><code>registrarDisponibilidad</code>, <code>retirarBloque</code></td><td>Mi disponibilidad</td><td>CP-02, 02b, 02c</td><td class="ok">Implementado</td></tr>
+<tr><td>RF-03</td><td><code>consultarDisponibilidad</code></td><td>Buscar asesoría</td><td>CP-03, 03b</td><td class="ok">Implementado</td></tr>
+<tr class="alt"><td>RF-04</td><td><code>reservarCita</code></td><td>Buscar → Confirmar reserva</td><td>CP-04 a CP-04e</td><td class="ok">Implementado</td></tr>
+<tr><td>RF-05</td><td><code>cancelarCita</code>, <code>reprogramarCita</code></td><td>Mis citas, Mi agenda</td><td>CP-05, 05b, 06, 06b</td><td class="ok">Implementado</td></tr>
+<tr class="alt"><td>RF-06</td><td><code>_notificarCita</code>, <code>_programarRecordatorio</code>, <code>procesarPendientes</code></td><td>Notificaciones, Bandeja de correos</td><td>CP-04, CP-07</td><td class="par">Implementado (SMTP simulado)</td></tr>
+<tr><td>RF-07</td><td><code>registrarAsistencia</code></td><td>Mi agenda</td><td>CP-08</td><td class="ok">Implementado</td></tr>
+<tr class="alt"><td>RF-08</td><td><code>historial</code></td><td>Mis citas</td><td>CP-09</td><td class="ok">Implementado</td></tr>
+<tr><td>RF-09</td><td><code>unirseListaEspera</code>, <code>_avisarListaEspera</code></td><td>Buscar (horarios ocupados)</td><td>CP-10</td><td class="ok">Implementado</td></tr>
+<tr class="alt"><td>RF-10</td><td><code>reporteDemanda</code></td><td>Reporte de demanda</td><td>CP-11</td><td class="ok">Implementado</td></tr>
+</table>
+
+<!-- ======================= 6 ======================= -->
+<h1 class="salto">6. Pruebas de software</h1>
+<h2>6.1 Estrategia y objetivos de prueba</h2>
+<p>Las pruebas responden a las dos preguntas de la Entrega Parcial: <b>verificación</b> (¿lo construimos bien?, es decir, ¿cumple la especificación?) y <b>validación</b> (¿construimos lo correcto?, es decir, ¿resuelve la necesidad del usuario?). El objetivo es demostrar que el 100 % de los criterios de aceptación de los requisitos Must se cumplen, encontrar defectos antes de la entrega y medir los requisitos no funcionales que el prototipo permite medir. Se siguió el proceso de prueba de ISO/IEC/IEEE 29119: planear, diseñar, ejecutar, registrar resultados e informar.</p>
+<table class="t">
+<tr><th width="25%">Elemento del plan</th><th>Definición</th></tr>
+<tr><td>Objeto de prueba</td><td>Capas de negocio y datos (<code>servicios.js</code>, <code>datos.js</code>) y la interfaz completa (<code>index.html</code>).</td></tr>
+<tr class="alt"><td>Entorno</td><td>Windows 10, Microsoft Edge 159 (motor Chromium) en modo headless y con emulación móvil de 375 × 812 px; SQLite 3 (sql.js 1.10.3).</td></tr>
+<tr><td>Criterio de entrada</td><td>Código integrado y datos de prueba (fixture) cargados en una base nueva en memoria.</td></tr>
+<tr class="alt"><td>Criterio de salida</td><td>100 % de casos aprobados, ningún defecto abierto de severidad alta, cobertura de líneas de la capa de negocio ≥ 70 % (RNF-05) y p95 de consulta &lt; 2 s (RNF-01).</td></tr>
+<tr><td>Datos de prueba</td><td>Fixture con 1 coordinador, 3 asesores, 3 estudiantes, 3 materias y 5 bloques; reloj fijo: lunes 11 de enero de 2027, 09:00 h.</td></tr>
+</table>
+
+<h2>6.2 Niveles y técnicas de prueba aplicadas</h2>
+<table class="t">
+<tr><th width="20%">Nivel</th><th width="45%">Qué se probó y cómo</th><th>Evidencia</th></tr>
+<tr><td>Unitarias</td><td>Cada regla de negocio de forma aislada (bloqueo de cuenta, validación de bloques, límite exacto de 24 h), con técnicas de caja negra.</td><td>8 casos en <code>pruebas.html</code></td></tr>
+<tr class="alt"><td>Integración</td><td>Servicios y SQLite juntos: transacciones, índice único, notificaciones en cola y reporte frente a conteo directo en la base.</td><td>16 casos en <code>pruebas.html</code></td></tr>
+<tr><td>Sistema (carga)</td><td>Consulta de disponibilidad con 3,605 bloques y 1,200 citas, 200 repeticiones, medición del percentil 95 (RNF-01).</td><td>CP-13</td></tr>
+<tr class="alt"><td>Sistema: interfaz (prueba de humo)</td><td>Recorrido automatizado de la interfaz real en el navegador: inicio de sesión, filtro, reserva, cancelación, reporte y vista del asesor.</td><td>UI-01 a UI-13 (<code>prueba_interfaz.txt</code>)</td></tr>
+<tr><td>Portabilidad</td><td>Revisión visual en escritorio (1280 px) y emulación de teléfono (375 px).</td><td>Figuras 9 y 14</td></tr>
+<tr class="alt"><td>Aceptación</td><td>Pendiente para el piloto: prueba con 5 estudiantes y 2 asesores (RNF-04). En este prototipo se validó contra los criterios Dado–Cuando–Entonces de la HU-04.</td><td>Plan en 7.5</td></tr>
+</table>
+<p><b>Técnicas de diseño de casos.</b> Se usaron <i>particiones de equivalencia</i> (credenciales válidas e inválidas; horario libre, ocupado o pasado), <i>análisis de valores límite</i> (cancelar a 24 h 00 min frente a 23 h 59 min; bloque que termina justo a las 22:00 h; quinto intento fallido; aviso de lista de espera exactamente a las 2 h), <i>pruebas basadas en el modelo de estados</i> (cada transición del diagrama de la Figura 6 tiene un caso) y <i>pruebas negativas de seguridad</i> (cada rol intenta usar funciones de otro rol).</p>
+
+<h2>6.3 Diseño de casos de prueba</h2>
+<p>Cada caso se identifica con el ID previsto en la Entrega Parcial (CP-04, CP-05, CP-06, CP-07…) y se vincula a un requisito. Todos usan aserciones automáticas y verifican tanto el resultado esperado como el código de error esperado.</p>
+<table class="t">
+<tr><th width="8%">ID</th><th width="10%">Req.</th><th width="12%">Nivel</th><th width="38%">Caso (dado · cuando · entonces)</th><th>Resultado esperado</th></tr>
+<tr><td>CP-01</td><td>RF-01</td><td>Unitaria</td><td>Credenciales válidas (también con mayúsculas y espacios)</td><td>Sesión con el rol correcto</td></tr>
+<tr class="alt"><td>CP-01b</td><td>RF-01</td><td>Unitaria</td><td>Contraseña incorrecta o usuario inexistente</td><td>Mensaje genérico e intentos restantes</td></tr>
+<tr><td>CP-01c</td><td>RF-01</td><td>Unitaria</td><td>5 intentos fallidos; acceso a los 14 y a los 15 min</td><td>Bloqueo; acceso permitido a los 15 min</td></tr>
+<tr class="alt"><td>CP-01d</td><td>RNF-03</td><td>Integración</td><td>Registro de un usuario nuevo</td><td>Hash de 64 caracteres y sal de 16 bytes; rechazo de correo no institucional</td></tr>
+<tr><td>CP-12</td><td>RNF-03</td><td>Integración</td><td>Estudiante pide reporte; asesor reserva; estudiante publica bloque; coordinación consulta historial de estudiante</td><td><code>ACCESO_DENEGADO</code> en todos</td></tr>
+<tr class="alt"><td>CP-02</td><td>RF-02</td><td>Unitaria</td><td>Publicar bloque 09:30 en línea</td><td>Bloque 09:30–10:00 guardado</td></tr>
+<tr><td>CP-02b</td><td>RF-02</td><td>Unitaria</td><td>Bloque con el mismo inicio; bloque contiguo; otro asesor a la misma hora</td><td>Traslape rechazado; contiguos permitidos</td></tr>
+<tr class="alt"><td>CP-02c</td><td>RF-02</td><td>Unitaria</td><td>Hora pasada, 06:30, 22:00, 10:15, fecha 2027-13-40, modalidad desconocida, asesor sin materias</td><td>Código de error específico para cada caso</td></tr>
+<tr><td>CP-03</td><td>RF-03</td><td>Integración</td><td>Un bloque reservado y otro ya pasado</td><td>Solo se listan los libres y futuros</td></tr>
+<tr class="alt"><td>CP-03b</td><td>RF-03</td><td>Integración</td><td>Filtros individuales, combinados y sin coincidencias</td><td>Solo coincidencias exactas</td></tr>
+<tr><td>CP-04</td><td>RF-04</td><td>Integración</td><td>Dado un horario libre, cuando el estudiante confirma</td><td>Cita Confirmada con todos sus datos; confirmación inmediata a ambos</td></tr>
+<tr class="alt"><td>CP-04b</td><td>RF-04</td><td>Integración</td><td>Dado un horario ocupado, cuando otro estudiante reserva</td><td><code>HORARIO_OCUPADO</code></td></tr>
+<tr><td>CP-04c</td><td>RF-04</td><td>Integración</td><td>Dado que ya tiene cita a esa hora, cuando reserva con otro asesor</td><td><code>CITA_SIMULTANEA</code></td></tr>
+<tr class="alt"><td>CP-04d</td><td>RF-04</td><td>Unitaria</td><td>Materia no impartida, motivo vacío o de 301 caracteres, horario pasado, bloque inexistente</td><td>Error específico para cada caso</td></tr>
+<tr><td>CP-04e</td><td>RF-04 / OE-1</td><td>Integración</td><td>INSERT directo en la base, saltándose la capa de negocio</td><td>El índice único lo rechaza</td></tr>
+<tr class="alt"><td>CP-05</td><td>RF-05</td><td>Integración</td><td>Cancelar con 31 h de anticipación</td><td>Cancelada, horario libre, recordatorio anulado, aviso al asesor</td></tr>
+<tr><td>CP-05b</td><td>RF-05</td><td>Unitaria</td><td>Valor límite: 23 h 59 min y 24 h 00 min</td><td>Rechazo y aceptación, respectivamente</td></tr>
+<tr class="alt"><td>CP-06</td><td>RF-05</td><td>Integración</td><td>Cancelar con 23 h de anticipación</td><td><code>FUERA_DE_PLAZO</code>, cita intacta, alerta a coordinación</td></tr>
+<tr><td>CP-06b</td><td>RF-05</td><td>Integración</td><td>Reprogramar con ≥ 24 h; otro estudiante intenta cancelar</td><td>Cita original cancelada y nueva confirmada; acceso denegado</td></tr>
+<tr class="alt"><td>CP-07</td><td>RF-06</td><td>Integración</td><td>Cita el miércoles a las 16:00; procesar la cola el martes a las 15:59 y a las 16:00</td><td>Recordatorio programado 24 h antes; no sale a las 15:59, sí a las 16:00</td></tr>
+<tr><td>CP-08</td><td>RF-07</td><td>Integración</td><td>Registrar antes de la cita; el estudiante u otro asesor intentan registrar; doble cierre</td><td>Solo el asesor de la cita, después del inicio, una vez, con fecha y autor</td></tr>
+<tr class="alt"><td>CP-09</td><td>RF-08</td><td>Integración</td><td>Tres citas de dos estudiantes</td><td>Solo las propias, en orden cronológico</td></tr>
+<tr><td>CP-10</td><td>RF-09</td><td>Integración</td><td>Dos en espera; se cancela la cita; pasan 2 h</td><td>Aviso al primero, expira y pasa al segundo; al reservar queda «Atendido»</td></tr>
+<tr class="alt"><td>CP-11</td><td>RF-10</td><td>Integración</td><td>4 citas, 3 el martes, una realizada; rango invertido</td><td>Totales iguales al conteo directo en la base; <code>RANGO_INVALIDO</code></td></tr>
+<tr><td>CP-13</td><td>RNF-01</td><td>Carga</td><td>3,605 bloques y 1,200 citas; 200 consultas con 5 combinaciones de filtros</td><td>p95 &lt; 2,000 ms</td></tr>
+</table>
+
+<h2>6.4 Ejecución y resultados</h2>
+<p>La batería se ejecutó tres veces con registro de evidencia en formato JSON (carpeta <code>pruebas/</code>). La primera ejecución detectó dos fallas; tras corregirlas, las ejecuciones siguientes aprobaron el 100 % de los casos.</p>
+<table class="t">
+<tr><th width="22%">Ejecución</th><th width="14%">Casos</th><th width="14%">Aprobados</th><th width="14%">Fallidos</th><th>Observaciones</th></tr>
+<tr><td>Corrida 1 (inicial)</td><td>25</td><td>23 (92 %)</td><td class="no">2</td><td>CP-02c detectó el defecto DEF-01; CP-13 falló por el defecto DEF-02 del propio caso de prueba.</td></tr>
+<tr class="alt"><td>Corrida 2 (tras correcciones)</td><td>25</td><td>25 (100 %)</td><td class="ok">0</td><td>Tiempo total 896 ms.</td></tr>
+<tr><td>Corrida final (regresión)</td><td>25</td><td>25 (100 %)</td><td class="ok">0</td><td>Tiempo total 839 ms, después de los ajustes de interfaz DEF-03 a DEF-05.</td></tr>
+</table>
+<p class="fig"><img src="img/11_pruebas.png" width="375" height="440"></p>
+<p class="pie">Figura 14. Página de pruebas automatizadas: 25 de 25 casos aprobados.</p>
+<p><b>Rendimiento (RNF-01).</b> Con 3,605 bloques y 1,200 citas, 200 consultas de disponibilidad dieron un promedio de 0.75 ms, un <b>percentil 95 de 1.2 ms</b> y un máximo de 1.5 ms (corrida final). En otra ejecución, el p95 fue de 2.3 ms. En ambos casos el resultado está tres órdenes de magnitud por debajo de la meta de 2 s. La prueba con 300 usuarios concurrentes requiere el servidor del piloto y queda planeada.</p>
+<p><b>Prueba de humo de la interfaz.</b> Un recorrido automatizado sobre la interfaz real verificó 13 puntos. Entre ellos: el rechazo de credenciales con intentos restantes (UI-01); que el filtro de «Programación estructurada» devuelve 30 filas, todas de esa materia (UI-04); el rechazo de una reserva sin motivo con mensaje claro (UI-05); la reserva y la cancelación completas con sus avisos (UI-06 y UI-09); que no se inyectan etiquetas <code>&lt;script&gt;</code> (UI-10); las métricas del reporte de demanda (UI-11), y el rechazo de un rango de fechas invertido (UI-12).</p>
+<p class="fig"><img src="img/09_movil.png" width="194" height="420"> &nbsp; <img src="img/10_movil_citas.png" width="194" height="420"></p>
+<p class="pie">Figura 15. Prueba de portabilidad en emulación de teléfono (375 px): búsqueda y «Mis citas» con tablas apiladas como tarjetas.</p>
+
+<h2>6.5 Registro de defectos, depuración y ajustes</h2>
+<p>Cada defecto se registró con su causa raíz, la corrección y la prueba que lo cubre, para evitar regresiones.</p>
+<table class="t">
+<tr><th width="8%">ID</th><th width="10%">Severidad</th><th width="12%">Detectado por</th><th width="28%">Descripción</th><th width="24%">Causa raíz y corrección</th><th>Verificación</th></tr>
+<tr><td>DEF&#8209;01</td><td>Media</td><td>CP-02c</td><td>Se aceptaba la fecha imposible «2027-13-40» como válida.</td><td>JavaScript recorre las fechas fuera de rango hasta convertirlas en otra fecha válida. Se exige que la fecha, al convertirse y volver a formatearse, sea idéntica a la original.</td><td>CP-02c aprobado</td></tr>
+<tr class="alt"><td>DEF&#8209;02</td><td>Baja (caso de prueba)</td><td>CP-13</td><td>La prueba de carga violaba la restricción UNIQUE.</td><td>Los datos de carga repetían bloques del fixture. Se movió el inicio de los datos de carga al 15 de enero. El hallazgo confirmó que la restricción funciona.</td><td>CP-13 aprobado</td></tr>
+<tr><td>DEF&#8209;03</td><td>Baja (usabilidad)</td><td>UI-03</td><td>La búsqueda decía «60 horarios disponibles» cuando eran más.</td><td>El límite de 60 resultados se presentaba como si fuera el total. Ahora el texto dice «Mostrando los primeros 60…» y sugiere usar los filtros.</td><td>Revisión visual (Figura 9)</td></tr>
+<tr class="alt"><td>DEF&#8209;04</td><td>Media (portabilidad)</td><td>Revisión móvil</td><td>Las tablas no cabían en pantallas angostas (RNF-06).</td><td>Las tablas tenían ancho fijo en móvil. Por debajo de 720 px, cada fila se presenta ahora como tarjeta con etiquetas.</td><td>Emulación a 375 px (Figura 15)</td></tr>
+<tr><td>DEF&#8209;05</td><td>Alta (regresión)</td><td>Prueba de humo UI</td><td>El prototipo no arrancaba con la base de demostración.</td><td>Un ajuste de los datos de demostración calculaba un índice negativo (el módulo de un número negativo). Se corrigió el cálculo y el mensaje de error de arranque ahora es descriptivo.</td><td>Prueba de humo UI-01 a UI-13 aprobada</td></tr>
+</table>
+<p>El caso DEF-05 muestra el valor de las <b>pruebas de regresión</b>. Un cambio menor en los datos de demostración, ajeno a las reglas de negocio, impedía arrancar la aplicación; la batería unitaria seguía aprobando porque no usa esos datos. Solo la prueba de humo sobre la interfaz real lo detectó. Por eso las dos baterías se ejecutan después de cada cambio.</p>
+
+<!-- ======================= 7 ======================= -->
+<h1 class="salto">7. Calidad de software</h1>
+<h2>7.1 Concepto de calidad y modelo adoptado</h2>
+<p>La calidad del software se entiende como el grado en que un producto satisface las necesidades explícitas e implícitas de sus usuarios cuando se usa en condiciones especificadas. En la Entrega Parcial, los atributos de calidad se definieron <i>desde el inicio y no al final del ciclo</i>, con metas concretas. Aquí se evalúan esas metas con el modelo de calidad del producto de <b>ISO/IEC 25010</b>, que organiza la calidad en ocho características medibles. Se usan los nombres de la edición 2011, la más difundida; la revisión de 2023 agrega <i>seguridad física</i> y renombra algunas características sin alterar esta evaluación.</p>
+
+<h2>7.2 Estándares aplicados</h2>
+<table class="t">
+<tr><th width="28%">Estándar</th><th width="32%">Ámbito</th><th>Cómo se aplicó en el proyecto</th></tr>
+<tr><td>ISO/IEC 25010</td><td>Modelo de calidad del producto</td><td>Marco de la evaluación de la sección 7.3.</td></tr>
+<tr class="alt"><td>ISO/IEC/IEEE 29148</td><td>Ingeniería de requisitos</td><td>Requisitos verificables con criterio de aceptación (Entrega Parcial), trazados hasta las pruebas.</td></tr>
+<tr><td>IEEE 1016</td><td>Descripción del diseño de software</td><td>Estructura del capítulo de diseño por vistas: arquitectura, procesos, datos e interfaz.</td></tr>
+<tr class="alt"><td>ISO/IEC/IEEE 29119</td><td>Pruebas de software</td><td>Plan, técnicas de diseño (particiones, valores límite, estados), ejecución con evidencia e informe.</td></tr>
+<tr><td>IEEE 730</td><td>Aseguramiento de la calidad (SQA)</td><td>Actividades de revisión y control de la sección 7.4.</td></tr>
+<tr class="alt"><td>UML 2.5.1 (OMG)</td><td>Notación de modelado</td><td>Diagramas de casos de uso, clases, actividad, secuencia y estados.</td></tr>
+<tr><td>OWASP Top 10 y WCAG 2.1</td><td>Seguridad web y accesibilidad</td><td>Control de acceso por rol, contraseñas con hash, escape de salida contra XSS; etiquetas de formulario y contraste.</td></tr>
+</table>
+
+<h2>7.3 Métricas de calidad y resultados</h2>
+<p>Cada característica se evaluó con al menos una métrica objetiva, con la meta tomada de los requisitos de la Entrega Parcial y el valor medido en este prototipo.</p>
+<table class="t">
+<tr><th width="16%">Característica (ISO/IEC 25010)</th><th width="26%">Métrica</th><th width="17%">Meta</th><th width="23%">Valor medido</th><th>Resultado</th></tr>
+<tr><td rowspan="3">Adecuación funcional</td><td>Requisitos funcionales implementados / total</td><td>Must 100 %</td><td>10 de 10 (100 %), incluido RF-09 Could</td><td class="ok">Cumple</td></tr>
+<tr><td>Casos de prueba aprobados / ejecutados</td><td>100 %</td><td>25 de 25 (100 %)</td><td class="ok">Cumple</td></tr>
+<tr><td>Reglas de negocio con prueba (códigos de error probados / existentes)</td><td>—</td><td>23 de 27 (85 %)</td><td class="ok">Alto</td></tr>
+<tr class="alt"><td>Eficiencia de desempeño</td><td>Percentil 95 de la consulta de disponibilidad</td><td>&lt; 2 s (RNF-01)</td><td>1.2 ms (3,605 bloques)</td><td class="ok">Cumple*</td></tr>
+<tr><td rowspan="2">Fiabilidad</td><td>Citas duplicadas en pruebas e INSERT forzado</td><td>0 (OE-1)</td><td>0; el índice único rechazó el INSERT forzado (CP-04e)</td><td class="ok">Cumple</td></tr>
+<tr><td>Escrituras dentro de transacción con ROLLBACK</td><td>100 %</td><td>100 % (revisión de código)</td><td class="ok">Cumple</td></tr>
+<tr class="alt"><td rowspan="3">Seguridad</td><td>Funciones protegidas por rol con prueba negativa</td><td>Ningún rol accede a otro (RNF-03)</td><td>4 de 4 intentos cruzados rechazados (CP-12)</td><td class="ok">Cumple</td></tr>
+<tr class="alt"><td>Contraseñas en texto plano</td><td>0</td><td>0 (SHA-256 con sal, CP-01d)</td><td class="ok">Cumple</td></tr>
+<tr class="alt"><td>Salidas HTML con datos del usuario sin escapar</td><td>0</td><td>0 (revisión con búsqueda en el código y UI-10)</td><td class="ok">Cumple</td></tr>
+<tr><td rowspan="2">Usabilidad</td><td>Acciones para reservar</td><td>Mínimas</td><td>3 (filtrar opcional, Reservar, Confirmar)</td><td class="ok">Cumple</td></tr>
+<tr><td>Reserva de un usuario nuevo en &lt; 3 min (5 usuarios, éxito ≥ 80 %)</td><td>RNF-04</td><td>No medido con usuarios reales</td><td class="par">Pendiente (piloto)</td></tr>
+<tr class="alt"><td rowspan="3">Mantenibilidad</td><td>Cobertura de líneas de la capa de negocio (<code>servicios.js</code>)</td><td>≥ 70 % (RNF-05)</td><td><b>95.0 %</b> de líneas, 88.9 % de funciones</td><td class="ok">Cumple</td></tr>
+<tr class="alt"><td>Cobertura de líneas de la capa de datos (<code>datos.js</code>)</td><td>—</td><td>81.5 % de líneas, 76.4 % de funciones</td><td class="ok">Alto</td></tr>
+<tr class="alt"><td>Archivos con SQL fuera de la capa de datos</td><td>0</td><td>0 en el código de producto</td><td class="ok">Cumple</td></tr>
+<tr><td>Portabilidad</td><td>Funciona en navegadores vigentes y desde 360 px</td><td>RNF-06</td><td>Edge de escritorio y emulación móvil de 375 px; Chrome, Firefox y Safari no probados aún</td><td class="par">Parcial</td></tr>
+<tr class="alt"><td>Compatibilidad</td><td>Dependencias externas en tiempo de ejecución</td><td>Mínimas</td><td>1 (sql.js desde CDN)</td><td class="ok">Aceptable</td></tr>
+<tr><td>Proceso</td><td>Densidad de defectos antes de la entrega</td><td>—</td><td>4 defectos de producto / 1.25 KLOC = 3.2 por KLOC; 5 de 5 corregidos</td><td class="ok">Controlado</td></tr>
+</table>
+<p style="font-size:9pt;">* Medido en el navegador con SQLite local. En el piloto se repetirá con 300 usuarios concurrentes contra el servidor. La cobertura se midió con el perfilador de cobertura precisa del motor V8 durante la ejecución de la batería (<code>pruebas/cobertura.json</code>).</p>
+<p><b>Lectura de la cobertura.</b> Las 13 líneas no cubiertas de la capa de negocio corresponden a <code>retirarBloque</code>, a la rama de concurrencia que traduce el error UNIQUE (difícil de provocar en un solo hilo), a dos consultas de lectura y a una validación de fecha del reporte. En la capa de datos, las líneas sin cubrir son consultas usadas solo por las pantallas (bitácora, agenda, bandeja) y la persistencia en el almacenamiento local, que se verificaron con la prueba de humo de la interfaz.</p>
+
+<h2>7.4 Aseguramiento de la calidad (SQA): revisiones y controles</h2>
+<p>La calidad no se “inspeccionó al final”: se incorporó en cada fase mediante actividades de aseguramiento planeadas.</p>
+<table class="t">
+<tr><th width="20%">Fase</th><th width="40%">Actividad de aseguramiento</th><th>Resultado</th></tr>
+<tr><td>Requisitos</td><td>Revisión de calidad de requisitos (completo, consistente, verificable, trazable), heredada de la Entrega Parcial.</td><td>Cada RF tiene criterio de aceptación y al menos un caso de prueba (Anexo B).</td></tr>
+<tr class="alt"><td>Diseño</td><td>Revisión de coherencia diseño-requisitos con la matriz de trazabilidad y la revisión de los diagramas.</td><td>Se agregaron CU-00, CU-07, CU-08 y CU-09, que estaban implícitos; se detectó que «Solicitada» debía ser transitorio.</td></tr>
+<tr><td>Implementación</td><td>Lista de verificación de revisión de código: separación de capas, escape de salida, transacciones, constantes de negocio centralizadas, mensajes comprensibles.</td><td>0 SQL fuera de <code>datos.js</code>; 0 salidas sin escapar; reglas en <code>REGLAS</code>.</td></tr>
+<tr class="alt"><td>Pruebas</td><td>Pruebas automatizadas repetibles, prueba de humo de la interfaz, medición de cobertura y de rendimiento, registro de defectos con causa raíz.</td><td>25 de 25 aprobados; 5 defectos corregidos y verificados.</td></tr>
+<tr><td>Entrega</td><td>Definición de terminado de la Entrega Parcial: código revisado, pruebas pasando, criterios verificados y documentación actualizada.</td><td>Cumplida para los 10 RF.</td></tr>
+</table>
+
+<h2>7.5 Análisis: cómo se alcanza la calidad en el proyecto</h2>
+<p>La calidad de UTEG Asesorías se explica por cuatro mecanismos que se refuerzan entre sí:</p>
+<ol>
+<li><b>Requisitos verificables desde el inicio.</b> Como cada requisito tenía un criterio de aceptación medible (24 h, 30 min, 5 intentos, 2 s), cada regla se convirtió directamente en un caso de prueba con valor límite. Sin esa precisión no se habría detectado, por ejemplo, la diferencia entre 23 h 59 min y 24 h.</li>
+<li><b>Un diseño que facilita la prueba.</b> Separar las reglas en una capa sin interfaz e inyectar el reloj permitió probar el 95 % de las líneas de negocio en menos de un segundo, con resultados repetibles. La calidad del diseño se tradujo en mantenibilidad medible.</li>
+<li><b>Defensa en profundidad.</b> Las reglas críticas se aplican en la interfaz (prevención), en la capa de negocio (validación) y en la base de datos (restricciones). La prueba CP-04e demostró que, aun con un error de programación, la base impide la doble reserva.</li>
+<li><b>Retroalimentación rápida y regresión.</b> Los 5 defectos se encontraron antes de la entrega, uno de ellos (DEF-05) introducido por un ajuste posterior. El costo de corregirlos fue de minutos, frente al costo de hasta 100 veces mayor de un error detectado en producción que se citó en la Entrega Parcial.</li>
+</ol>
+<p><b>Brechas y plan de mejora.</b> La evaluación también deja visibles los límites del prototipo, que se convierten en el plan de calidad del piloto:</p>
+<table class="t">
+<tr><th width="22%">Brecha</th><th width="20%">Requisito</th><th>Acción para el piloto</th></tr>
+<tr><td>Usabilidad no medida con usuarios</td><td>RNF-04</td><td>Prueba con 5 estudiantes y 2 asesores, con tarea cronometrada «reservar una asesoría» y una meta de éxito ≥ 80 % en menos de 3 min.</td></tr>
+<tr class="alt"><td>Navegadores no probados</td><td>RNF-06</td><td>Ejecutar la batería y la prueba de humo en Chrome, Firefox y Safari (dos últimas versiones).</td></tr>
+<tr><td>Correo simulado y sin HTTPS</td><td>RF-06, RNF-03, RI-01</td><td>Sustituir la capa de datos por una API REST en Node.js y PostgreSQL con TLS y un proveedor SMTP; repetir CP-07 contra el servicio real.</td></tr>
+<tr class="alt"><td>Carga con concurrencia real</td><td>RNF-01, RNF-02</td><td>Prueba de carga con 300 usuarios concurrentes; monitoreo de disponibilidad y restauración de respaldo diario.</td></tr>
+<tr><td>Dependencia de CDN</td><td>Compatibilidad</td><td>Empaquetar sql.js localmente para poder demostrar el prototipo sin internet.</td></tr>
+<tr class="alt"><td>4 códigos de error sin prueba</td><td>RNF-05</td><td>Agregar casos para <code>BLOQUE_OCUPADO</code>, <code>CONTRASENA_DEBIL</code>, <code>MISMO_HORARIO</code> y <code>NOTA_LARGA</code>, e integrar la batería en GitHub Actions.</td></tr>
+</table>
+
+<!-- ======================= 8 ======================= -->
+<h1 class="salto">8. Presentación final: guion de la demostración</h1>
+<p>La presentación dura unos 12 minutos y sigue la historia de un usuario de principio a fin. El prototipo se abre con <code>prototipo/index.html</code> en Edge o Chrome; las cuentas de demostración usan la contraseña <code>Uteg2026!</code>.</p>
+<table class="t">
+<tr><th width="10%">Min.</th><th width="30%">Bloque</th><th>Qué se muestra</th></tr>
+<tr><td>0–2</td><td>Problema y objetivos</td><td>Necesidad, objetivos OE-1 a OE-4 y metodología híbrida.</td></tr>
+<tr class="alt"><td>2–4</td><td>Diseño</td><td>Arquitectura en tres capas (Figura 1), modelo de datos con el índice único (Figura 7) y estados de la cita (Figura 6).</td></tr>
+<tr><td>4–8</td><td>Demostración en vivo</td><td>(1) Iniciar sesión con contraseña incorrecta y ver los intentos restantes. (2) La estudiante Sofía filtra por materia y reserva. (3) Intenta cancelar una cita a menos de 24 h y ve el mensaje. (4) El asesor Carlos publica un bloque traslapado y recibe el rechazo, y luego uno válido. (5) Coordinación revisa el reporte de demanda y la bandeja de correos.</td></tr>
+<tr class="alt"><td>8–10</td><td>Pruebas</td><td>Abrir <code>prototipo/pruebas.html</code> en vivo (25 de 25 casos), la tabla de defectos y la lección de DEF-05.</td></tr>
+<tr><td>10–12</td><td>Calidad y cierre</td><td>Tabla de métricas ISO/IEC 25010, brechas, plan del piloto y conclusiones.</td></tr>
+</table>
+
+<!-- ======================= 9 ======================= -->
+<h1>9. Conclusiones</h1>
+<p>El proyecto completó el ciclo de vida previsto, desde una necesidad ambigua hasta un prototipo funcional probado y evaluado. Los diez requisitos funcionales se implementaron sobre una arquitectura en tres capas con SQLite como gestor de base de datos. Una batería de 25 casos automatizados aprobó el 100 % de las pruebas, con 95 % de cobertura de líneas en la capa de negocio y un tiempo de respuesta muy inferior a la meta. Las metas de calidad definidas en la primera entrega pudieron comprobarse con números porque se habían escrito de forma medible.</p>
+<p>Los aprendizajes más importantes fueron cuatro. Primero, un diseño que separa las reglas de negocio es, a la vez, un diseño fácil de probar y de mantener. Segundo, las restricciones de la base de datos son una segunda línea de defensa barata frente a errores de programación. Tercero, las pruebas de valores límite encuentran los defectos que las pruebas “felices” no ven (DEF-01). Cuarto, las pruebas de regresión deben incluir la interfaz real, no solo las reglas (DEF-05). También quedó claro qué no puede afirmar un prototipo: la usabilidad con usuarios reales, la compatibilidad con todos los navegadores y el comportamiento bajo carga concurrente se declararon como pendientes y forman el plan de calidad del piloto.</p>
+<p>El siguiente paso es el piloto descrito en la Entrega Parcial: sustituir la capa de datos por la API con PostgreSQL, ejecutar la prueba de aceptación con estudiantes y asesores, y medir en uso real los objetivos OE-1 a OE-4.</p>
+
+<!-- ======================= 10 ======================= -->
+<h1>10. Referencias</h1>
+<p style="text-align:left; margin-left:18pt; text-indent:-18pt;">IEEE. (2009). <i>IEEE Std 1016-2009: IEEE Standard for Information Technology—Systems Design—Software Design Descriptions</i>. IEEE.</p>
+<p style="text-align:left; margin-left:18pt; text-indent:-18pt;">IEEE. (2014). <i>IEEE Std 730-2014: IEEE Standard for Software Quality Assurance Processes</i>. IEEE.</p>
+<p style="text-align:left; margin-left:18pt; text-indent:-18pt;">ISO/IEC. (2011). <i>ISO/IEC 25010:2011 Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — System and software quality models</i>. ISO.</p>
+<p style="text-align:left; margin-left:18pt; text-indent:-18pt;">ISO/IEC/IEEE. (2018). <i>ISO/IEC/IEEE 29148:2018 Systems and software engineering — Life cycle processes — Requirements engineering</i>. ISO.</p>
+<p style="text-align:left; margin-left:18pt; text-indent:-18pt;">ISO/IEC/IEEE. (2022). <i>ISO/IEC/IEEE 29119-1:2022 Software and systems engineering — Software testing — Part 1: General concepts</i>. ISO.</p>
+<p style="text-align:left; margin-left:18pt; text-indent:-18pt;">Myers, G. J., Sandler, C., y Badgett, T. (2011). <i>The art of software testing</i> (3.ª ed.). John Wiley &amp; Sons.</p>
+<p style="text-align:left; margin-left:18pt; text-indent:-18pt;">Nielsen, J. (1994). <i>10 usability heuristics for user interface design</i>. Nielsen Norman Group. https://www.nngroup.com/articles/ten-usability-heuristics/</p>
+<p style="text-align:left; margin-left:18pt; text-indent:-18pt;">Object Management Group. (2017). <i>Unified Modeling Language (UML), version 2.5.1</i>. https://www.omg.org/spec/UML/2.5.1</p>
+<p style="text-align:left; margin-left:18pt; text-indent:-18pt;">OWASP Foundation. (2021). <i>OWASP Top 10: 2021</i>. https://owasp.org/Top10/</p>
+<p style="text-align:left; margin-left:18pt; text-indent:-18pt;">Pressman, R. S. (2010). <i>Ingeniería del software: Un enfoque práctico</i> (7.ª ed.). McGraw-Hill.</p>
+<p style="text-align:left; margin-left:18pt; text-indent:-18pt;">Schwaber, K., y Sutherland, J. (2020). <i>La guía de Scrum</i>. https://scrumguides.org</p>
+<p style="text-align:left; margin-left:18pt; text-indent:-18pt;">Sommerville, I. (2011). <i>Ingeniería de software</i> (9.ª ed.). Pearson Educación.</p>
+<p style="text-align:left; margin-left:18pt; text-indent:-18pt;">SQLite Consortium. (s. f.). <i>SQLite documentation</i>. https://www.sqlite.org/docs.html</p>
+<p style="text-align:left; margin-left:18pt; text-indent:-18pt;">sql.js. (s. f.). <i>SQLite compiled to JavaScript</i> [Software]. https://github.com/sql-js/sql.js</p>
+<p style="text-align:left; margin-left:18pt; text-indent:-18pt;">W3C. (2018). <i>Web Content Accessibility Guidelines (WCAG) 2.1</i>. https://www.w3.org/TR/WCAG21/</p>
+
+<!-- ======================= ANEXOS ======================= -->
+<h1 class="salto">Anexo A. Manual rápido de uso</h1>
+<ol>
+<li>Abrir <code>prototipo/index.html</code> en Microsoft Edge o Google Chrome. La primera carga necesita internet para descargar el motor SQLite (sql.js) y genera automáticamente los datos de demostración.</li>
+<li>Iniciar sesión con una de las cuentas de demostración (contraseña <code>Uteg2026!</code>):
+  <ul><li>Estudiante: <code>sofia.hernandez@uteg.edu.mx</code>, <code>diego.ramirez@uteg.edu.mx</code>, <code>valeria.gomez@uteg.edu.mx</code></li>
+  <li>Asesor: <code>carlos.ruiz@uteg.edu.mx</code>, <code>laura.mendez@uteg.edu.mx</code>, <code>ana.torres@uteg.edu.mx</code></li>
+  <li>Coordinación: <code>coordinacion@uteg.edu.mx</code></li></ul></li>
+<li><b>Estudiante:</b> en «Buscar asesoría», filtrar y pulsar «Reservar»; en «Mis citas», reprogramar o cancelar; en «Notificaciones», ver los correos recibidos.</li>
+<li><b>Asesor:</b> en «Mi disponibilidad», publicar bloques; en «Mi agenda», registrar asistencia o cancelar.</li>
+<li><b>Coordinación:</b> consultar el reporte de demanda, todas las citas, la bandeja de correos y la bitácora. El botón «Reiniciar datos de demostración» restaura el estado inicial.</li>
+<li>Para ejecutar las pruebas automatizadas, abrir <code>prototipo/pruebas.html</code>; el resultado aparece en pantalla en aproximadamente un segundo.</li>
+</ol>
+
+<h1>Anexo B. Matriz de trazabilidad</h1>
+<table class="t">
+<tr><th width="11%">Requisito</th><th width="10%">Caso de uso</th><th width="22%">Diseño (tabla / pantalla)</th><th width="27%">Código</th><th width="17%">Prueba</th><th>Estado</th></tr>
+<tr><td>RF-01</td><td>CU-00</td><td>usuarios / Inicio de sesión</td><td><code>Servicios.iniciarSesion</code></td><td>CP-01, 01b, 01c</td><td class="ok">Verificado</td></tr>
+<tr class="alt"><td>RF-02</td><td>CU-01</td><td>disponibilidad / Mi disponibilidad</td><td><code>registrarDisponibilidad</code></td><td>CP-02, 02b, 02c</td><td class="ok">Verificado</td></tr>
+<tr><td>RF-03</td><td>CU-02</td><td>disponibilidad / Buscar</td><td><code>consultarDisponibilidad</code>, <code>bloquesLibres</code></td><td>CP-03, 03b, UI-04</td><td class="ok">Verificado</td></tr>
+<tr class="alt"><td>RF-04</td><td>CU-03</td><td>citas / Confirmar reserva</td><td><code>reservarCita</code>, <code>crearCita</code></td><td>CP-04 a 04e, UI-06</td><td class="ok">Verificado</td></tr>
+<tr><td>RF-05</td><td>CU-04</td><td>citas / Mis citas, Mi agenda</td><td><code>cancelarCita</code>, <code>reprogramarCita</code></td><td>CP-05, 05b, 06, 06b, UI-09</td><td class="ok">Verificado</td></tr>
+<tr class="alt"><td>RF-06</td><td>CU-09</td><td>notificaciones / Bandeja</td><td><code>_programarRecordatorio</code>, <code>procesarPendientes</code></td><td>CP-07, CP-04</td><td class="par">Verificado (SMTP simulado)</td></tr>
+<tr><td>RF-07</td><td>CU-05</td><td>citas / Mi agenda</td><td><code>registrarAsistencia</code></td><td>CP-08</td><td class="ok">Verificado</td></tr>
+<tr class="alt"><td>RF-08</td><td>CU-07</td><td>citas / Mis citas</td><td><code>historial</code></td><td>CP-09</td><td class="ok">Verificado</td></tr>
+<tr><td>RF-09</td><td>CU-08</td><td>lista_espera / Buscar</td><td><code>unirseListaEspera</code>, <code>_avisarListaEspera</code></td><td>CP-10</td><td class="ok">Verificado</td></tr>
+<tr class="alt"><td>RF-10</td><td>CU-06</td><td>citas / Reporte de demanda</td><td><code>reporteDemanda</code>, <code>demandaPor</code></td><td>CP-11, UI-11, UI-12</td><td class="ok">Verificado</td></tr>
+<tr><td>RNF-01</td><td>—</td><td>Índices fecha/hora</td><td><code>ix_disp_fecha</code></td><td>CP-13</td><td class="ok">Verificado (local)</td></tr>
+<tr class="alt"><td>RNF-02</td><td>—</td><td>Transacciones, persistencia</td><td><code>Repositorio.transaccion</code></td><td>—</td><td class="par">Pendiente (servidor)</td></tr>
+<tr><td>RNF-03</td><td>—</td><td>usuarios.rol, hash</td><td><code>exigirRol</code>, <code>hashContrasena</code></td><td>CP-01d, CP-12</td><td class="par">Verificado (HTTPS pendiente)</td></tr>
+<tr class="alt"><td>RNF-04</td><td>—</td><td>Flujo de 3 acciones</td><td><code>app.js</code></td><td>—</td><td class="par">Pendiente (usuarios)</td></tr>
+<tr><td>RNF-05</td><td>—</td><td>Capas separadas</td><td><code>pruebas.js</code></td><td>Cobertura 95 %</td><td class="ok">Verificado</td></tr>
+<tr class="alt"><td>RNF-06</td><td>—</td><td>CSS adaptable</td><td><code>estilos.css</code>, <code>etiquetarTablas</code></td><td>Emulación 375 px</td><td class="par">Parcial</td></tr>
+<tr><td>RI-01</td><td>—</td><td>Mensajes de error</td><td><code>ErrorNegocio</code>, <code>intentar</code></td><td>UI-01, UI-05, UI-12</td><td class="ok">Verificado</td></tr>
+<tr class="alt"><td>RR-01</td><td>—</td><td>Datos mínimos, aviso</td><td>Inicio de sesión</td><td>Revisión</td><td class="ok">Verificado</td></tr>
+<tr><td>RR-02</td><td>—</td><td>Tecnología abierta</td><td>JavaScript, SQLite</td><td>Revisión</td><td class="ok">Verificado</td></tr>
+</table>
+
+<h1>Anexo C. Estructura de los entregables</h1>
+<table class="t">
+<tr><th width="38%">Ruta</th><th>Contenido</th></tr>
+<tr><td><code>prototipo/index.html</code></td><td>Prototipo funcional (abrir en el navegador).</td></tr>
+<tr class="alt"><td><code>prototipo/pruebas.html</code></td><td>Batería de 25 pruebas automatizadas.</td></tr>
+<tr><td><code>prototipo/js/</code>, <code>prototipo/css/</code></td><td>Código fuente por capa: <code>datos.js</code>, <code>servicios.js</code>, <code>app.js</code>, <code>semilla.js</code>, <code>pruebas.js</code>, <code>estilos.css</code>.</td></tr>
+<tr class="alt"><td><code>diseno/*.svg</code></td><td>Diagramas UML y entidad-relación en formato vectorial editable.</td></tr>
+<tr><td><code>pruebas/resultados_corrida1.json</code></td><td>Evidencia de la primera ejecución (23 de 25, con 2 fallas).</td></tr>
+<tr class="alt"><td><code>pruebas/resultados_corrida2.json</code>, <code>resultados_final.json</code></td><td>Evidencia de las ejecuciones posteriores a las correcciones (25 de 25).</td></tr>
+<tr><td><code>pruebas/cobertura.json</code>, <code>prueba_interfaz.txt</code></td><td>Cobertura medida y resultado de la prueba de humo de la interfaz.</td></tr>
+<tr class="alt"><td><code>informe/</code></td><td>Este informe (.docx y .pdf) y las imágenes utilizadas.</td></tr>
+</table>
+</body>
+</html>
