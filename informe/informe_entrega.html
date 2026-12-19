@@ -121,11 +121,25 @@
 <p><b>Aseguramiento de la calidad.</b> La calidad se incorporó en cada fase. En requisitos, cada uno tiene criterio de aceptación y al menos un caso de prueba. En diseño se revisó la coherencia con una matriz de trazabilidad, y así se detectaron cuatro casos de uso que estaban implícitos. En implementación se usó una lista de verificación: SQL solo en la capa de datos, salidas escapadas contra XSS y reglas centralizadas. En pruebas hubo baterías automatizadas, regresión y registro de defectos.</p>
 <p><b>Análisis.</b> La calidad alcanzada se explica por cuatro mecanismos: requisitos medibles que se convirtieron directamente en casos de valor límite; un diseño que facilita la prueba (95 % de cobertura en menos de un segundo); defensa en profundidad (interfaz, negocio y base de datos); y retroalimentación rápida, que encontró los 5 defectos antes de la entrega. Las brechas forman el plan del piloto: prueba de usabilidad con 5 estudiantes y 2 asesores, pruebas en Chrome, Firefox y Safari, migración a una API con Node.js, PostgreSQL y HTTPS, y prueba de carga con 300 usuarios concurrentes.</p>
 
+<h2>2.5 Repositorio del proyecto y prototipo en línea</h2>
+<p>El código fuente, los diagramas, la evidencia de pruebas y los documentos del proyecto están publicados en un repositorio público de GitHub. El prototipo se publicó con GitHub Pages y puede usarse desde cualquier navegador, sin instalar nada, con las cuentas de demostración (contraseña <code>Uteg2026!</code>; estudiante <code>sofia.hernandez@uteg.edu.mx</code>, asesor <code>carlos.ruiz@uteg.edu.mx</code>, coordinación <code>coordinacion@uteg.edu.mx</code>).</p>
+<table class="t">
+<tr><th width="30%">Recurso</th><th>Enlace</th></tr>
+<tr><td>Repositorio (GitHub)</td><td><a href="https://github.com/reycoldvitor-cloud/uteg-asesorias">https://github.com/reycoldvitor-cloud/uteg-asesorias</a></td></tr>
+<tr class="alt"><td>Prototipo en línea</td><td><a href="https://reycoldvitor-cloud.github.io/uteg-asesorias/">https://reycoldvitor-cloud.github.io/uteg-asesorias/</a></td></tr>
+<tr><td>Pruebas automatizadas en línea</td><td><a href="https://reycoldvitor-cloud.github.io/uteg-asesorias/prototipo/pruebas.html">https://reycoldvitor-cloud.github.io/uteg-asesorias/prototipo/pruebas.html</a></td></tr>
+<tr class="alt"><td>Código fuente del prototipo</td><td><a href="https://github.com/reycoldvitor-cloud/uteg-asesorias/tree/main/prototipo">https://github.com/reycoldvitor-cloud/uteg-asesorias/tree/main/prototipo</a></td></tr>
+<tr><td>Diagramas UML y entidad-relación</td><td><a href="https://github.com/reycoldvitor-cloud/uteg-asesorias/tree/main/diseno">https://github.com/reycoldvitor-cloud/uteg-asesorias/tree/main/diseno</a></td></tr>
+<tr class="alt"><td>Evidencia de pruebas y cobertura</td><td><a href="https://github.com/reycoldvitor-cloud/uteg-asesorias/tree/main/pruebas">https://github.com/reycoldvitor-cloud/uteg-asesorias/tree/main/pruebas</a></td></tr>
+<tr><td>Informe y documentación técnica</td><td><a href="https://github.com/reycoldvitor-cloud/uteg-asesorias/tree/main/informe">https://github.com/reycoldvitor-cloud/uteg-asesorias/tree/main/informe</a></td></tr>
+<tr class="alt"><td>Presentación final</td><td><a href="https://github.com/reycoldvitor-cloud/uteg-asesorias/tree/main/presentacion">https://github.com/reycoldvitor-cloud/uteg-asesorias/tree/main/presentacion</a></td></tr>
+</table>
+
 <!-- ======================= 3 CONCLUSIONES ======================= -->
 <h1>3. Conclusiones</h1>
 <p>El proyecto completó el ciclo de vida previsto: una necesidad expresada en lenguaje natural se convirtió en un prototipo funcional, probado y evaluado. Los diez requisitos funcionales se implementaron sobre una arquitectura en tres capas con SQLite. La batería de 25 casos automatizados aprobó el 100 %, con 95 % de cobertura en la capa de negocio y tiempos de respuesta muy inferiores a la meta. Las metas de calidad pudieron comprobarse con números porque se escribieron de forma medible desde la primera entrega.</p>
 <p>Los principales aprendizajes son cuatro. Separar las reglas de negocio hace al sistema fácil de probar y de mantener. Las restricciones de la base de datos son una segunda defensa barata frente a errores de programación. Las pruebas de valores límite encuentran defectos que las pruebas «felices» no ven. Y la regresión debe incluir la interfaz real, no solo las reglas. Un prototipo no puede afirmar la usabilidad con usuarios reales ni el comportamiento bajo carga concurrente; esos puntos quedan declarados como pendientes y forman el plan de calidad del piloto.</p>
-<div class="nota">La documentación técnica completa (todos los diagramas UML, especificación de casos de uso, diccionario de datos, los 25 casos de prueba, el registro de defectos y la matriz de trazabilidad) y el código fuente del prototipo se encuentran en el repositorio del proyecto.</div>
+<div class="nota">La documentación técnica completa (todos los diagramas UML, especificación de casos de uso, diccionario de datos, los 25 casos de prueba, el registro de defectos y la matriz de trazabilidad) y el código fuente del prototipo se encuentran en el repositorio del proyecto (sección 2.5).</div>
 
 <!-- ======================= 4 REFERENCIAS ======================= -->
 <h1>4. Referencias</h1>
